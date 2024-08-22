@@ -10,7 +10,7 @@ as you would make a mod for Half-Life 2 for example.
 
 2. Download [Hammer++](https://ficool2.github.io/HammerPlusPlus-Website/) and put all files into `SteamFolder/steamapps/common/Source SDK Base 2013 Singleplayer/hl2/bin`
 
-3. Download [the blank mod folder](https://drive.google.com/drive/folders/1Vitm-praILoZvS5oDnv6yxtsW7pLSBtq) and put it inside `SteamFolder/steamapps/sourcemods/<ProjectName>`
+3. Download [the blank mod folder](https://drive.google.com/drive/folders/1Vitm-praILoZvS5oDnv6yxtsW7pLSBtq) and put it somewhere (`SteamFolder/steamapps/sourcemods/<ProjectName>` for example)
 
 4. Launch Hammer++ and configure it (Tools -> Options) as on the picture below
 
