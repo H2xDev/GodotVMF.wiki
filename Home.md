@@ -2,21 +2,16 @@
 <img src="https://github.com/user-attachments/assets/e1959708-fc5a-4245-aed4-5b7f3044aada" />
 </p>
 
-<h1 align=center> GodotVMF </h1>
-<p align=center>
-An importer of VMF files into Godot.
-Useful instrument for people who used to work with Hammer and finds it most comfortable tool for level geometry creation.
-</p>
+<h1 align=center> Installation </h1>
 
-## Installation
 Move the `addons/godotvmf` folder into the same folder of your project and activate it in your project settings.
 
-### Project template
+## Project template
 If you starting a new project you can use the [project template](https://github.com/H2xDev/GodotVMF-Project-Template) 
 that has a bunch of entities and an example map. With this template you can work on your game using Source Engine development pipeline
 as you would make a mod for Half-Life 2 for example.
 
-### Hammer configuration
+## Hammer configuration
 1. Download Source SDK Base 2013 Singleplayer
 
 2. Download [Hammer++](https://ficool2.github.io/HammerPlusPlus-Website/) and put all files into `SteamFolder/steamapps/common/Source SDK Base 2013 Singleplayer/hl2/bin`
@@ -29,7 +24,7 @@ as you would make a mod for Half-Life 2 for example.
 
 5. You're all set!
 
-### Config file
+## Config file
 Before work with the plugin create in the root of the project a file `vmf.config.json`.
 
 Default config:  
