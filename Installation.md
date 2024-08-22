@@ -1,9 +1,3 @@
-<p align="center">
-<img src="https://github.com/user-attachments/assets/e1959708-fc5a-4245-aed4-5b7f3044aada" />
-</p>
-
-<h1 align=center> Installation </h1>
-
 Move the `addons/godotvmf` folder into the same folder of your project and activate it in your project settings.
 
 ## Project template
