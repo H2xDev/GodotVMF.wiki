@@ -1,5 +1,5 @@
 - [Installation](https://github.com/H2xDev/GodotVMF/wiki/Installation)
-- Materials
-- Models
-- Entities
-- Instances
+- [Materials](https://github.com/H2xDev/GodotVMF/wiki/Materials)
+- [Models](https://github.com/H2xDev/GodotVMF/wiki/Models)
+- [Entities](https://github.com/H2xDev/GodotVMF/wiki/Entities)
+- [Instances](https://github.com/H2xDev/GodotVMF/wiki/Instances)
