@@ -9,5 +9,5 @@ In some cases you can see in the Output panel messages tagged with `[Godot VMF]`
 
 ## Resources
 
-The "Resource Generation" properties in VMFNode control whether the generated meshes or collision shapes are stored as binary resources inside the project directory (configured via `import.geometryFolder`).
+The "Resource Generation" properties in VMFNode control whether the generated meshes or collision shapes are stored as binary resources inside the project directory (configured via `import.geometry_folder`).
 This helps with scene file size and complexity, and improves editor load times.
