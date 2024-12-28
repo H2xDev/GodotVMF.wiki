@@ -122,6 +122,9 @@ Reference:
 * [define_alias (static)](#define_aliasname-string-value-valveionode-static)
 * [get_target](#get_targettargetname-string---valveionode)
 * [get_all_targets](#get_all_targetstargetname-string---valveionode)
+* [get_entity_transform (static)](#get_entity_transformentity_structure-dictionary---transform3d-static)
+* [get_entity_basis (static)](#get_entity_basisentity_structure-dictionary---basis-static)
+* [define_alias (static)](#define_aliasname-string-value-valveionode-static)
 
 ### _entity_ready()
 Means that all outputs and reparents are ready to use. Use this method instead of `_ready`.
@@ -214,3 +217,9 @@ Returns all nodes by target name assigned in entities.
 
 ### get_separated_collisions() -> Array[CollisionShape3D]
 Returns a list of collisions for each brush.
+
+### get_entity_transform(entity_structure: Dictionary) -> Transform3D [static]
+Returns Transform3D of entity
+
+### get_entity_basis(entity_structure: Dictionary) -> Basis [static]
+Returns Basis of entity
