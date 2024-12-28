@@ -1,3 +1,4 @@
+- [Home](https://github.com/H2xDev/GodotVMF/wiki/Home)
 - [Installation](https://github.com/H2xDev/GodotVMF/wiki/Installation)
 - [Materials](https://github.com/H2xDev/GodotVMF/wiki/Materials)
 - [Models](https://github.com/H2xDev/GodotVMF/wiki/Models)
