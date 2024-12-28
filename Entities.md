@@ -9,6 +9,20 @@ All entities should be in `@tool` mode, extended from [`ValveIONode`](#valveiono
 
 > Outputs should be called by method `trigger_output` (from signal for example)
 
+In case you don't want to extend your entity from `ValveIONode`, just define static function called `setup`. In this case it's not necessary to make the script in `@tool` mode. Also you won't be able to use flags and other features from `ValveIONode`.
+
+```gdscript
+class_name SomeEntity exterds Node3D
+
+var entity: Dictionary = {};
+
+static func setup(entity_structure: Dictionary, instance: SomeEntity):
+	instance.entity = entity_structure; # This is required
+	instance.transform = ValveIONode.get_entity_transform(entity_structure);
+	instance.basis *= Basis(Vector3.UP, -PI / 2);
+
+```
+
 ## Example
 ```gdscript
 ## func_button.gd
@@ -68,6 +82,19 @@ func Lock(_param = null):
 
 func Unlock(_param = null):
 	isLocked = false;
+```
+
+## Entity aliases
+In case you don't want to place some entities inside the entities folder you can use aliases:
+```jsonc
+// vmf.config.json
+{
+  "import": {
+    "entity_aliases": {
+      "npc_ghost": "res://objects/npc_ghost/npc_ghost.tscn"
+    }
+  }
+}
 ```
 
 ## ValveIONode
