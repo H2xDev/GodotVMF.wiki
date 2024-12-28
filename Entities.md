@@ -211,3 +211,6 @@ Returns first node by target name assigned in entity.
 
 ### get_all_targets(targetName: string) -> ValveIONode[]
 Returns all nodes by target name assigned in entities.
+
+### get_separated_collisions() -> Array[CollisionShape3D]
+Returns a list of collisions for each brush.
