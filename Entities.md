@@ -12,7 +12,7 @@ All entities should be in `@tool` mode, extended from [`ValveIONode`](#valveiono
 In case you don't want to extend your entity from `ValveIONode`, just define static function called `setup`. In this case it's not necessary to make the script in `@tool` mode. Also you won't be able to use flags and other features from `ValveIONode`.
 
 ```gdscript
-class_name SomeEntity exterds Node3D
+class_name SomeEntity extends Node3D
 
 var entity: Dictionary = {};
 
