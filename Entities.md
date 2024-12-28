@@ -124,6 +124,7 @@ Reference:
 * [get_all_targets](#get_all_targetstargetname-string---valveionode)
 * [get_entity_transform (static)](#get_entity_transformentity_structure-dictionary---transform3d-static)
 * [get_entity_basis (static)](#get_entity_basisentity_structure-dictionary---basis-static)
+* [get_separated_collisions](#get_separated_collisions---arraycollisionshape3d)
 * [define_alias (static)](#define_aliasname-string-value-valveionode-static)
 
 ### _entity_ready()
