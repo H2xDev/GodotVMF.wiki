@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Installation](Installation)
-- [Importing a map](Importing-a-map)
+- [Import map](Import-map)
 - [Materials](Materials)
 - [Models](Models)
 - [Entities](Entities)
