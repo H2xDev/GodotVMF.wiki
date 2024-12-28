@@ -1,93 +1,87 @@
 Move the `addons/godotvmf` folder into the same folder of your project and activate it in your project settings.
 
-## Project template
-If you starting a new project you can use the [project template](https://github.com/H2xDev/GodotVMF-Project-Template) 
-that has a bunch of entities and an example map. With this template you can work on your game using Source Engine development pipeline
-as you would make a mod for Half-Life 2 for example.
-
 ## Hammer configuration
 1. Download Source SDK Base 2013 Singleplayer
 
 2. Download [Hammer++](https://ficool2.github.io/HammerPlusPlus-Website/) and put all files into `SteamFolder/steamapps/common/Source SDK Base 2013 Singleplayer/hl2/bin`
 
-3. Download [the blank mod folder](https://drive.google.com/drive/folders/1Vitm-praILoZvS5oDnv6yxtsW7pLSBtq) and put it somewhere (`SteamFolder/steamapps/sourcemods/<ProjectName>` for example)
+3. Download [the blank mod folder](https://drive.google.com/drive/folders/1Vitm-praILoZvS5oDnv6yxtsW7pLSBtq) and put everything inside your project
 
-4. Launch Hammer++ and configure it (Tools -> Options) as on the picture below
-
-![Hammer configuration](https://github.com/user-attachments/assets/cb96c4f5-4fda-430e-8b21-fec7b8399a58)
+4. Launch Hammer++ and configure it (Tools -> Options):
+- Game Executable Directory - `path_to_your_project`
+- Game Directory - `path_to_your_project`
+- Hammer VMF Directory - `path_to_your_project/mapsrc` - usually some Source Engine developers create `mapsrc` folder where sources of maps are placed
+- Prefab Directory - `path_to_your_project/mapsrc/prefabs`
 
 5. You're all set!
 
 ## Config file
-Before work with the plugin create in the root of the project a file `vmf.config.json`.
+Before work with the plugin you can create in the root of the project a file `vmf.config.json` (it's not necessary actually).
 
 Default config:  
 ```json
 {
-	"gameInfoPath": "C:/Steam/steamapps/sourcemods/mymod",
-	"mdl2obj": "res://mdl2obj/mdl2obj.exe",
-	"vtfcmd": "res://vtfcmf/vtfcmd.exe",
+	"gameinfo_path": "res://",
 
 	"import": {
-		"scale": 0.025,
-		"generateCollision": true,
-		"generateLightmapUV2": true,
-		"lightmapTexelSize": 0.4,
-		"instancesFolder": "res://examples/instances",
-		"entitiesFolder": "res://examples/entities",
-		"geometryFolder": "res://examples/geometry"
+		"scale": 0.02,
+		"generate_collision": true,
+		"generate_lightmap_uv2": true,
+		"lightmap_texel_size": 0.4,
+		"instances_folder": "res://instances",
+		"entities_folder": "res://entities",
+		"geometry_folder": "res://geometry",
+		"use_navigation_mesh": true,
+		"navigation_mesh_preset": "res://presets/navigation_mesh.tres",
+		"entity_aliases": {
+			"npc_ghost": "res://objects/npc_ghost/npc_ghost.tscn"
+		}
 	},
 
 	"models": {
 		"import": true,
-		"generateCollision": true,
-		"lightmapTexelSize": 0.4,
-		"targetFolder": "res://examples/models"
+		"lightmap_texel_size": 0.4,
+		"target_folder": "res://"
 	},
 
-	"material": {
-		"importMode": 1,
+	"materials": {
+		"import_mode": 1,
 		"ignore": [
-			"TOOLS/*",
-			"light/white",
-			"*/water_*"
+			"TOOLS/TOOLSNODRAW",
+			"TOOLS/TOOLSSKYBOX",
+			"TOOLS/TOOLSINVISIBLE"
 		],
-		"fallbackMaterial": null,
-		"defaultTextureSize": 512,
-		"targetFolder": "res://examples/materials"
+		"fallback_material": null,
+		"default_texture_size": 512,
+		"target_folder": "res://materials"
 	}
 }
+
 ```
 
-- `gameInfoPath` - The source mod path where resources placed to work with hammer.
-> One advice for game development by using Hammer. Create a blank mod for Source, place all resources you need (basically it will be models and materials) for your game and setup Hammer. Yea, you will need to convert all textures into VTF format to get it visible inside Hammer.
-
-- `mdl2obj` - Path to [MDL2OBJ](https://github.com/H2xDev/GodotVMF/tree/master/mdl2obj) utility. Used in case you need to move models from the mod's folder. Required in case of `models.import` is `true`.
-- `vtfcmd` - Path to [VTFCmd](https://nemstools.github.io/files/vtflib132-bin.zip) utility. Used in case you need to sync the mod folder materials with the project's materials. Required in case of `material.importMode` is `3`.
+- `gameinfo_path` - The source mod path where resources placed to work with hammer.
 
 - `import`
     - `scale` - In case you need to convert Valve's metrics to yours.
-    - `generateCollision` - If `true` then generates `CollisionShape3D` for imported geometry (except brush entities) by using trimesh shape.
-	- `generateLightmapUV2` - If `true` then generates UV2 to enable light baking.
-	- `lightmapTexelSize` - Size of each texel in the lightmap for more precise light baking (use with caution, very low values can cause crash).
-    - `instancesFolder` - Path inside the project where imported instances be placed.
-    - `entitiesFolder` - Path inside the project where importer will grab entities during import.
-	- `geometryFolder` - Path where the importer will store any mesh or collision resource that is generated.
-- `models (optional)`
+    - `generate_collision` - If `true` then generates `CollisionShape3D` for imported geometry (except brush entities) by using trimesh shape.
+    - `generate_lightmap_uv2` - If `true` then generates UV2 to enable light baking.
+    - `lightmap_texel_size` - Size of each texel in the lightmap for more precise light baking (use with caution, very low values can cause crash).
+    - `instances_folder` - Path inside the project where imported instances be placed.
+    - `entities_folder` - Path inside the project where importer will grab entities during import.
+    - `geometry_folder` - Path where the importer will store any mesh or collision resource that is generated.
+    - `use_navigation_mesh` - If true, then generates navigation mesh for the generated geometry
+    - `navigation_mesh_preset` - Path to the [NavigationMesh](https://docs.godotengine.org/en/stable/classes/class_navigationmesh.html#class-navigationmesh) resource that will be used for generated navigation mesh instead of default settings
+    - `entity_aliases` - In case you don't want to place some entities inside the entities folder you can use aliases
+- `models`
     - `import` - If `true` then importer will try to import models from the mod's folder.
-    - `generateCollision` - If `true` then generates `CollisionShape3D` for imported geometry.
-    - `lightmapTexelSize` - If `true` then generates UV2 for static props for light baking (global default value, can be overridden by eponymous keyvalue in `prop_static` entity, which can be manually added using `Add` button in object properties).
-    - `targetFolder` - Path inside the project where imported models be placed.
+    - `lightmap_texel_size` - If `true` then generates UV2 for static props for light baking (global default value, can be overridden by eponymous keyvalue in `prop_static` entity, which can be manually added using `Add` button in object properties).
+    - `target_folder` - Path inside the project where imported models be placed. In default config it's root because all model paths in `prop_static` already have `models` folder specified
 - `material`
-    - `importMode` - The mode of importing materials
-        - 0 - Do nothing
-        - 1 - Collate by name - Use materials that already exists in the project. Otherwise the fallback material will be used.
-        - 2 - Import directly from mod folder. Already imported materials will be ignored.
-        - 3 - Sync mod folder materials with the project. It will create new materials and update existing ones in the mod folder.
-            - Requires VTFCmd utility to be defined in the config.
-            - Requires plugin to be reenabled. If everything is ok, you will see the message in the console that the plugin is ready to sync materials.
+    - `import_mode` - The mode of importing materials
+        - 0 - Use existing
+        - 1 - Import directly from mod folder. Already imported materials will be ignored.
     - `ignore` - List of materials that should be ignored during import.
-    - `fallbackMaterial` - Path to the material *.tres that will be used as a fallback for ignored materials.
-    - `defaultTextureSize` - The size of the texture that will be used in case of missing texture.
-    - `targetFolder` - Path inside the project where imported materials be placed.
+    - `fallback_material` - Path to the material *.tres that will be used as a fallback for ignored materials.
+    - `default_texture_size` - The size of the texture that will be used in case of missing texture.
+    - `target_folder` - Path inside the project where imported materials be placed.
 
