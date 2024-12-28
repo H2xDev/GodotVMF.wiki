@@ -8,6 +8,8 @@ If you found that something going wrong, check the Output panel first.
 In some cases you can see in the Output panel messages tagged with `[Godot VMF]`. 
 
 ## Resources
-
 The "Resource Generation" properties in VMFNode control whether the generated meshes or collision shapes are stored as binary resources inside the project directory (configured via `import.geometry_folder`).
 This helps with scene file size and complexity, and improves editor load times.
+
+## Surface props
+The collision of the imported map is separated by surface props. It needed in case you want to add different footstep sounds for each surface prop for example. Each StaticBody3D has defined `surface_prop` field in the [metadata](https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-get-meta) that you can read via raycasting.
