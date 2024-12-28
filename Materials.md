@@ -1,0 +1,36 @@
+This plugin adds almost full VMT/VTF file support with some extensions. VMT files will be imported as regular StandardMaterial3D except some cases.
+
+## Additional properties for VMT for use in Godot
+```VDF
+"LightmappedGeneric"
+{
+  $roughnesstexture "path_to_vtf"
+  $metalnesstexture "path_to_vtf"
+  $ambientocclusiontexture "path_to_vtf"
+  $roughnessfactor 0.7
+  $metallnessfactor 0.3
+  $specularfactor 0.6
+  $ambientocclusionlightaffect 0.43
+  $detailblendmode 1 // See blend modes for detail textures of Godot Material
+  $emissioncolor [0 255 0 255]
+  $emissionenergy 10.3
+
+  $shader "res://path_to_shader.gdshader" // By specifying this VMT becomes a ShaderMaterial instead of StandardMaterial3D
+  $nextpass "res://path_to_next_pass_shader.gdshader" // Adds VMTShaderBasedMaterial into the `next_pass` property
+}
+```
+
+## VMTShaderBasedMaterial 
+This is a basic ShaderMaterial but also it passes texture parameters into a specified shader.
+
+```glsl
+shader_type spatial;
+
+uniform sampler2D albedo_texture; // Comes from VMT
+uniform sampler2D emission_texture; // Comes from VMT
+
+void fragment() {
+  ALBEDO = texture(albedo_texture, UV).rgb;
+  EMISSION = texture(emission_texture, UV).rgb;
+}
+```
