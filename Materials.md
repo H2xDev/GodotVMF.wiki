@@ -21,7 +21,7 @@ This plugin adds almost full VMT/VTF file support with some extensions. VMT file
 ```
 
 ## Want to add support a new field for the material?
-Create a script with class name `VMTExtend` and define a function with name of property you need.
+Create a script with class name `VMTExtend` and define a function with a name of the property you need.
 
 ```gdscript
 class_name VMTExtend extends RefCounted
