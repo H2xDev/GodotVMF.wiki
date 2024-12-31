@@ -2,6 +2,9 @@ This plugin has almost full native support of MDL files in Godot with some issue
 1. Non-static props models may have wrong orientation
 2. Collision model of model also can have wrong orientation
 
+## How to import MDL?
+All you need is just copy the MDL file itself and its additional files `*.dx90.vtx` (or just `*.vtx`), `.vvd`, `.phy` into the target folder you specified in the config - `models.target_folder` field. By default it's `res://` (since all prop_* entities already has `models` folder at the beginning of the path)
+
 ## Import options
 You can modify import options for each model.  
 <p align="center">
@@ -9,7 +12,7 @@ You can modify import options for each model.
 </p>
 
 ### Use global scale
-If enabled then importer will use scale from the config, otherwise it will use scale from the field below
+If enabled then the importer will use scale from the config, otherwise it will use scale from the field below
 
 ### Additional rotation
 If you noticed that imported model has wrong orientation, you can fix the orientation by using this field and reimport.
