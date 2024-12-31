@@ -20,6 +20,16 @@ This plugin adds almost full VMT/VTF file support with some extensions. VMT file
 }
 ```
 
+## Want to add support a new field for the material?
+Create a script with class name `VMTExtend` and define a function with name of property you need.
+
+```gdscript
+class_name VMTExtend extends RefCounted
+
+func basetexture(material: Material, value: Variant):
+  material.albedo_texture = load(value)
+```
+
 ## VMTShaderBasedMaterial 
 This is a basic ShaderMaterial but also it passes texture parameters into a specified shader.
 
