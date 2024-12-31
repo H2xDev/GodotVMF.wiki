@@ -21,9 +21,10 @@ This plugin adds almost full VMT/VTF file support with some extensions. VMT file
 ```
 
 ## Want to add support a new field for the material?
-Create a singleton class named `VMTExtend` and define a function with a name of the property you need.
+Create a singleton class named `VMTExtend` in `@tool` mode and define a function with a name of the property you need.
 
 ```gdscript
+@tool
 extends Node
 
 func basetexture(material: Material, value: Variant):
