@@ -27,7 +27,11 @@ Create a script with class name `VMTExtend` and define a function with name of p
 class_name VMTExtend extends RefCounted
 
 func basetexture(material: Material, value: Variant):
-  material.albedo_texture = load(value)
+  if "albedo_texture" not in material: return;
+  material.albedo_texture = VTFLoader.get_texture(value);
+
+func emissionenergy(material: Material, value: Variant):
+  material.emission_energy_multiplier = value;
 ```
 
 ## VMTShaderBasedMaterial 
