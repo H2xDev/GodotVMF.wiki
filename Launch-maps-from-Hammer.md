@@ -6,7 +6,7 @@ Let's assume you want to launch a map you made like on Source Engine. Create a s
     - Click "Edit" and add new configuration.
     - Select the created configuration in `Configurations` field
     - Click "New" and add into `Command` field this - `$game_exe`
-    - Add into `Parameters` field this `--path $gamedir scenes/map.tscn --vmf $file --fullscreen`
+    - Add into `Parameters` field this `--path $gamedir scenes/map.tscn --vmf $file`
 
 ## Code
 
