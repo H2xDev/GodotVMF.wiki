@@ -14,6 +14,7 @@ This plugin adds almost full VMT/VTF file support with some extensions. VMT file
   $detailblendmode 1 // See blend modes for detail textures of Godot Material
   $emissioncolor "0 255 0 255"
   $emissionenergy 10.3
+  $emissionoperator 0 // 0 - add, 1 - multiply
 
   $shader "res://path_to_shader.gdshader" // By specifying this VMT becomes a ShaderMaterial instead of StandardMaterial3D
   $nextpass "res://path_to_next_pass_shader.gdshader" // Adds VMTShaderBasedMaterial into the `next_pass` property
