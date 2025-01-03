@@ -176,7 +176,7 @@ interact.connect(func():
 ```
 
 ### get_mesh(cleanup = true) -> ArrayMesh
-Returns entity's solids as ArrayMesh.
+Returns entity's solids as ArrayMesh. `cleanup` means that the mesh will be cleaned from unnecessary faces
 
 ### get_entity_shape() -> Shape:
 Returns optimized collision shape for the entity's solids (trimesh or convex. Depends of brushes count inside of entity). 
