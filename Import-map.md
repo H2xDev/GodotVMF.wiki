@@ -14,7 +14,7 @@ This helps with scene file size and complexity, and improves editor load times.
 ## Surface props
 The collision of the imported map is separated by surface props. It needed in case you want to add different footstep sounds for each surface prop for example. Each StaticBody3D has defined `surface_prop` field in the [metadata](https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-get-meta) that you can read via raycasting.
 
-## Compile materials (since 2.1)
+## Material's compile properties (since 2.1)
 Some materials can have `compile` properties starts with `%` (%compilenodraw, %compileclip and so on). You can modify the import behavior by adding a global [singleton](https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html) called `VMFExtendTransformer` in `@tool` mode.
 
 ```gdscript
