@@ -24,7 +24,6 @@ extends Node
 var norender_compileclip = true; # All faces with this compile property will be ignored.
 var norender_compilenodraw = true;
 var norender_compilesky = true;
-var norender_npcclip = true;
 var norender_compileplayerclip = true;
 var norender_compilenpcclip = true;
 
