@@ -1,6 +1,6 @@
 For example we're going to import a maps from Half-life 2.
 
-1. Unpack VMT/VTF textures from the game's VPKs
+1. Unpack materials VMT/VTF and models from the game's VPKs
 
 2. Create a file `vmf.config.json` in the godot project folder if you don't have one with the following content:
 ```json
@@ -8,6 +8,9 @@ For example we're going to import a maps from Half-life 2.
     "gameinfo_path": "SteamFolder/steamapps/common/Half-Life 2/hl2",
     "materials": {
         "import_mode": 1
+    },
+    "models": {
+        "import": true
     }
 }
 ```
