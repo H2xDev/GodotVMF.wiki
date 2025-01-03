@@ -111,7 +111,7 @@ Reference:
 * [_apply_entity](#_apply_entity)
 * [has_flag](#has_flagflag-int---bool)
 * [trigger_output](#trigger_outputoutputname-string)
-* [get_mesh](#get_mesh---arraymesh)
+* [get_mesh](#get_meshcleanup--true---arraymesh)
 * [get_entity_shape](#get_entity_shape---shape)
 * [get_entity_convex_shape](#get_entity_convex_shape---shape)
 * [get_entity_trimesh_shape](#get_entity_trimesh_shape---shape)
@@ -175,7 +175,7 @@ interact.connect(func():
 		trigger_output("OnPressed"));
 ```
 
-### get_mesh() -> ArrayMesh
+### get_mesh(cleanup = true) -> ArrayMesh
 Returns entity's solids as ArrayMesh.
 
 ### get_entity_shape() -> Shape:
