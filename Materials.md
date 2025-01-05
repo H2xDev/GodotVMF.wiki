@@ -17,8 +17,8 @@ If you create a Godot Material (`*.tres`) that has the same name and path as som
   $emissionenergy 10.3
   $emissionoperator 0 // 0 - add, 1 - multiply
 
-  $shader "res://path_to_shader.gdshader" // By specifying this VMT becomes a ShaderMaterial instead of StandardMaterial3D
-  $nextpass "res://path_to_next_pass_shader.gdshader" // Adds VMTShaderBasedMaterial into the `next_pass` property
+  $shader "res://path_to_shader" // By specifying this VMT becomes a ShaderMaterial instead of StandardMaterial3D
+  $nextpass "res://path_to_next_pass_shader" // Adds VMTShaderBasedMaterial into the `next_pass` property
 }
 ```
 
