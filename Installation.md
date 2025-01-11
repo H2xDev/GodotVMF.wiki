@@ -1,4 +1,6 @@
-Move the `addons/godotvmf` folder into the same folder of your project and activate it in your project settings.
+Move the `addons/godotvmf` folder into the same folder of your project and activate it in your project settings.  
+
+GodotVMF - Material Sync - is a plugin that converts all godot materials in `target_folder` into VMT/VTF. Don't turn it on if you don't need this feature.
 
 ## Hammer configuration
 1. Download Source SDK Base 2013 Singleplayer
