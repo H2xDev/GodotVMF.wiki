@@ -51,3 +51,16 @@ void fragment() {
   EMISSION = texture(emission_texture, UV).rgb;
 }
 ```
+
+## Material Sync
+GodotVMF provides another one plugin called `GodotVMF - Material Sync` that automatically converts all godot materials placed in `materials.target_folder` into VMT/VTF to be able to see them in Hammer during development.  
+
+This plugin requires [VTFCmd](https://nemstools.github.io/files/vtflib132-bin.zip) to work. Unpack the archive into your project folder (`res://tools/vtfcmd` for example) and update the config file.
+
+```jsonc
+// vmf.config.json
+{
+    "vtfcmd": "res://tools/vtfcmd/VTFCmd.exe"
+    ...
+}
+```
