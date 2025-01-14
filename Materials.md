@@ -1,5 +1,6 @@
 This plugin adds almost full VMT/VTF file support with some extensions. VMT files will be imported as regular StandardMaterial3D except some cases.  
-If you create a Godot Material (`*.tres`) that has the same name and path as some `*.vmt` file then the importer will use **the Godot's one instead.**
+> [!NOTE]
+> If you create a Godot Material (`*.tres`) that has the same name and path as some `*.vmt` file then the importer will use **the Godot's one instead.**
 
 ## Additional properties for VMT for use in Godot
 ```VDF
