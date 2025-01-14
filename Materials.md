@@ -23,7 +23,7 @@ If you create a Godot Material (`*.tres`) that has the same name and path as som
 ```
 
 ## Want to add support a new field for the material?
-Create a singleton class named `VMTExtend` in `@tool` mode and define a function with a name of the property you need.
+Create a singleton class named `VMTExtend` in `@tool` mode and define a function with a name of the property you need to have or override.
 
 ```gdscript
 @tool
