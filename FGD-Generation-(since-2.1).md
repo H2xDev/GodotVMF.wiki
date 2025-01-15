@@ -1,6 +1,7 @@
 By turning on plugin `GodotVMF - FGD Generator` you'll be able to generate FGD files based on your implemented entities. To get the implemented appeared in the FGD you need to define some constants in the script.
 
 ```gdscript
+@tool
 class_name func_some_entity
 extends ValveIONode
 
