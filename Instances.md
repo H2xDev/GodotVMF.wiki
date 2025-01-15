@@ -2,3 +2,4 @@ The importer supports instances. If you have some geometry that you use repeated
 
 > [!IMPORTANT]
 > Keep in mind that in case you changed some instance you need to open the instance's scene and reimport it in Godot by click "Import" in the inspector.
+> Or just remove the instances folder
