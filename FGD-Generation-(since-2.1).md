@@ -32,7 +32,7 @@ Property names that are in `ENTITY_EXPOSED_PROPERTIES` array will be exposed int
 ```gdscript
 # func_some_entity.gd
 
-const ENTITY_EXPOSED_PROPERTIES = ["property_1", "property_2", "property_3"];
+const ENTITY_EXPOSED_PROPERTIES = ["property_1", "property_2", "property_3", "property_4"];
 
 # Will be presented in the FGD as "integer"
 ## Description (comments started with ##) of the property will be moved into the FGD as well
