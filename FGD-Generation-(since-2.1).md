@@ -35,6 +35,7 @@ Property names that are in `ENTITY_EXPOSED_PROPERTIES` array will be exposed int
 const ENTITY_EXPOSED_PROPERTIES = ["property_1", "property_2", "property_3"];
 
 # Will be presented in the FGD as "integer"
+## Description (comments started with ##) of the property will be moved into the FGD as well
 var property_1: int = 10;
 
 # Will be presented in the FGD as "float"
@@ -68,4 +69,33 @@ func Toggle(_param): pass;
 
 # If target_destination defined then in the value field in hammer will be an entity selector
 func RemoveEntity(target_destination): pass;
+```
+
+## Conclusion
+Once you defined everything you need in your entity the FGD file will be automatically created:
+
+```vdf
+@SolidClass base(Targetname, Origin, Angles)  = func_some_entity: "Description of the entity" [
+	spawnflags(Flags) = [
+		0 : "Start Disabled" : 1
+		1 : "Some Flag" : 2
+		2 : "Another One" : 4
+	]
+
+	property_1(integer) : "Property 1" : "10" : "Description (comments started with ##) of the property will be moved into the FGD as well"
+	property_2(float) : "Property 2" : "10.0" : ""
+	property_3(target_destination) : "Property 3" : "100.0" : ""
+	property_4(choices) : "Property 4" : 0 = [
+            0 : "No"
+            1 : "Yes"
+        ]
+
+	output OnBreak(void) : ""
+	output OnStartTouch(void) : ""
+
+	input Enable(void) : ""
+	input Disable(void) : ""
+	input Toggle(void) : ""
+	input RemoveEntity(target_destination) : ""
+]
 ```
