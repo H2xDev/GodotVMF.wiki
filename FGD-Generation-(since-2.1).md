@@ -13,18 +13,26 @@ const ENTITY_DESCRIPTION = "Description of the entity"
 
 # Defines base properties for the entity
 const ENTITY_BASE = "Targetname, Origin, Angles"
+```
 
-# These properties from this script will be exposed to FGD to be able modify them in Hammer
-const ENTITY_EXPOSED_PROPERTIES = ["property_1", "property_2", "property_3"];
+## Flags
 
-# These flags will be moved into the flag list section
+All constants started with prefix `FLAG_` will be identified as flags
+
+```gdscript
+# func_some_entity.gd
+
 const FLAG_START_DISABLED = 1
 const FLAG_SOME_FLAG = 2
 const FLAG_ANOTHER_ONE = 4
+```
 
-# Signals will be presented as outputs
-signal OnBreak()
-signal OnStartTouch()
+## Properties
+Property names that are in `ENTITY_EXPOSED_PROPERTIES` array will be exposed into the FGD file with specified types:
+```gdscript
+# func_some_entity.gd
+
+const ENTITY_EXPOSED_PROPERTIES = ["property_1", "property_2", "property_3"];
 
 # Will be presented in the FGD as "integer"
 var property_1: int = 10;
@@ -37,8 +45,22 @@ var property_3: Node;
 
 # Will be presented in the FGD as choices with 0 and 1 values
 var property_4: bool;
+```
 
-# Methods named in PascalCase will be identified as inputs
+## Outputs
+Signals will be presented as outputs
+```gdscript
+# func_some_entity.gd
+
+signal OnBreak()
+signal OnStartTouch()
+```
+
+## Inputs
+Methods named in PascalCase will be identified as **inputs**
+```gdscript
+# func_some_entity.gd
+
 # Argument started with "_" will be identified as "void"
 func Enable(_param): pass;
 func Disable(_param): pass;
