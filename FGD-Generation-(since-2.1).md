@@ -28,24 +28,34 @@ const FLAG_ANOTHER_ONE = 4
 ```
 
 ## Properties
-Property names that are in `ENTITY_EXPOSED_PROPERTIES` array will be exposed into the FGD file with specified types:
+Properties that has `## @exposed` will be exposed into the FGD file with specified types.
 ```gdscript
 # func_some_entity.gd
 
-const ENTITY_EXPOSED_PROPERTIES = ["property_1", "property_2", "property_3", "property_4"];
-
-# Will be presented in the FGD as "integer"
-## Description (comments started with ##) of the property will be moved into the FGD as well
+# Will be presented in the FGD as "integer". Description should begin after `@exposed` mark
+## @exposed
+## Description (comments started with ##) of the property will be moved into the FGD as well.
 var property_1: int = 10;
 
 # Will be presented in the FGD as "float"
+## @exposed
 var property_2: float = 10.0;
 
 # Will be presented in the FGD as target_destination
-var property_3: Node;
+# Adding 
+## @exposed
+var property_3: Node:
+  get: return get_target(entity.get("property_3", ""));
 
 # Will be presented in the FGD as choices with 0 and 1 values
+## @exposed
 var property_4: bool;
+```
+
+Also you can change the property name in the FGD file by adding a value to `@exposed`:
+```gdscript
+## @exposed Custom Name
+var property_5: float = 1.0;
 ```
 
 ## Outputs
@@ -58,7 +68,7 @@ signal OnStartTouch()
 ```
 
 ## Inputs
-Methods named in PascalCase will be identified as **inputs**
+Methods named in PascalCase or has `## @exposed` will be identified as **inputs**
 ```gdscript
 # func_some_entity.gd
 
@@ -68,11 +78,12 @@ func Disable(_param): pass;
 func Toggle(_param): pass;
 
 # If target_destination defined then in the value field in hammer will be an entity selector
-func RemoveEntity(target_destination): pass;
+## @exposed
+func remove_entity(target_destination): pass; # Will be represented as RemoveEntity(target_destination)
 ```
 
 ## Conclusion
-Once you defined everything you need in your entity the FGD file will be automatically created:
+Once you defined everything you need in your entity the FGD file named as the project name will be automatically created in the root of the project:
 
 ```vdf
 @SolidClass base(Targetname, Origin, Angles)  = func_some_entity: "Description of the entity" [
