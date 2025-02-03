@@ -2,7 +2,7 @@ This plugin adds almost full VMT/VTF file support with some extensions. VMT file
 > [!NOTE]
 > If you create a Godot Material (`*.tres`) that has the same name and path as some `*.vmt` file then the importer will use **the Godot's one instead.**
 
-You can convert all textures you need to VTF via [VTFEdit Reloaded](https://github.com/Sky-rym/VTFEdit-Reloaded)
+You can convert all textures you need to VTF via [VTFEdit Reloaded](https://github.com/Sky-rym/VTFEdit-Reloaded) or you use `GodotVMF - Material Sync` [below](#material-sync)
 
 ## Additional properties for VMT for use in Godot
 ```VDF
