@@ -62,9 +62,12 @@ var property_5: float = 1.0;
 Signals will be presented as outputs
 ```gdscript
 # func_some_entity.gd
+@warning_ignore_start("unused_signal")
 
 signal OnBreak()
 signal OnStartTouch()
+
+@warning_ignore_restore("unused_signal")
 ```
 
 ## Inputs
