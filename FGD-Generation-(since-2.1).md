@@ -1,18 +1,16 @@
-By turning on plugin `GodotVMF - FGD Generator` you'll be able to generate FGD files based on your implemented entities. To get the implemented appeared in the FGD you need to define some constants in the script.
+By turning on plugin `GodotVMF - FGD Generator` you'll be able to generate FGD files based on your implemented entities. To get the implemented appeared in the FGD you need to define `@entity` marker with entity type in the script.
 
 ```gdscript
 @tool
+
+## @entity SolidClass
+## @base Targetname, Origin, Angles
+## Description of the entity
 class_name func_some_entity
 extends ValveIONode
 
-# This line makes this entity exposed into the FGD file.
 # SolidClass means it's a brush entity
-# PointClass meants it's a point entity
-const ENTITY_DEFINE = "SolidClass"
-const ENTITY_DESCRIPTION = "Description of the entity"
-
-# Defines base properties for the entity
-const ENTITY_BASE = "Targetname, Origin, Angles"
+# PointClass means it's a point entity
 ```
 
 ## Flags
