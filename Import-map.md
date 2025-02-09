@@ -12,7 +12,7 @@ The "Resource Generation" properties in VMFNode control whether the generated me
 This helps with scene file size and complexity, and improves editor load times.
 
 ## Surface props
-The collision of the imported map is separated by surface props. It needed in case you want to add different footstep sounds for each surface prop for example. Each StaticBody3D has defined `surface_prop` field in the [metadata](https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-get-meta) that you can read via raycasting. 
+The collision of the imported map is separated by surface props. It needed in case you want to add different footstep sounds for each surface prop for example. Each StaticBody3D has defined `surfaceprop` field in the [metadata](https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-get-meta) that you can read via raycasting. 
 > [!important]
 > Add `$surfaceprop` field into VMT or `surfaceprop` into the metadata section of a Godot material before import a map. 
 
