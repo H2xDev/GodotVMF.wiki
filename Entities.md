@@ -5,8 +5,10 @@ All entities should be in `@tool` mode, extended from [`ValveIONode`](#valveiono
 2. Create a 3d scene with the same name and assign the script.
 3. Try to import your map with entity.
 
+> [!NOTE]
 > Inputs of entities are just methods with a single parameter that passed from outputs  
 
+> [!IMPORTANT]
 > Outputs should be called by method `trigger_output` (from signal for example)
 
 In case you don't want to extend your entity from `ValveIONode`, just define static function called `setup`. In this case it's not necessary to make the script in `@tool` mode. Also you won't be able to use flags and other features from `ValveIONode`.
