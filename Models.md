@@ -15,7 +15,7 @@ You can modify import options for each model.
 If enabled then the importer will use scale from the config, otherwise it will use scale from the field below
 
 ### Additional rotation
-If you noticed that imported model has wrong orientation, you can fix the orientation by using this field and reimport.
+If you noticed that the imported model has wrong orientation, you can fix the orientation by using this field and reimport.
 
 ### Materials root [DEPRECATED]
 ### Occlusion culling
