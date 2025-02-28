@@ -40,18 +40,18 @@ func emissionenergy(material: Material, value: Variant):
   material.emission_energy_multiplier = value;
 ```
 
-## VMTShaderBasedMaterial 
-This is a basic ShaderMaterial but also it passes texture parameters into a specified shader.
+## Shader materials
+For ShaderMaterials (VMTs with `$shader`) all fields from VMT will be moved directly into uniforms:
 
 ```glsl
 shader_type spatial;
 
-uniform sampler2D albedo_texture; // Comes from VMT
-uniform sampler2D emission_texture; // Comes from VMT
+uniform sampler2D basetexture; // albedo
+uniform sampler2D selfillummask; // emission map
 
 void fragment() {
-  ALBEDO = texture(albedo_texture, UV).rgb;
-  EMISSION = texture(emission_texture, UV).rgb;
+  ALBEDO = texture(basetexture, UV).rgb;
+  EMISSION = texture(selfillummask, UV).rgb;
 }
 ```
 
