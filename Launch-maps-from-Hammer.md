@@ -51,10 +51,10 @@ func launch_map():
 	var map_path = "res://maps/{0}.vmf".format([map_name]);
 
 	if (FileAccess.file_exists(map_path) == false):
-		message("Map file not found: {0}".format([map_path]));
+		push_error("Map file not found: {0}".format([map_path]));
 		return;
 
-	message("Loading map: {0}".format([map_path]));
+	print("Loading map: {0}".format([map_path]));
 
 	var vmf = VMFNode.new();
 	var scene = get_tree().current_scene;
