@@ -31,7 +31,7 @@ func kill_existing_process():
 		var processToKill = int(pid.get_line());
 
 		if processToKill:
-			message("Killing existing process: {0}".format([pid.get_line()]));
+			print("Killing existing process: {0}".format([pid.get_line()]));
 			OS.kill(processToKill);
 
 		pid.close();
