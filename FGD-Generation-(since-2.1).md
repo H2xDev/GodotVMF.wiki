@@ -1,10 +1,11 @@
-By turning on plugin `GodotVMF - FGD Generator` you'll be able to generate FGD files based on your implemented entities. To get the implemented appeared in the FGD you need to define `@entity` marker with entity type in the script.
+By turning on plugin `GodotVMF - FGD Generator` you'll be able to generate FGD files based on your implemented entities. To get the implemented appeared in the FGD you need to define `@entity` marker with entity type in the script. You can specify how your entity will look in Hammer via `## @appearance <appearance_value>`, there might be more than one `@appearance`
 
 ```gdscript
 @tool
 
 ## @entity SolidClass
 ## @base Targetname, Origin, Angles
+## @appearance iconsprite('editor/info_target.vmt')
 ## Description of the entity
 class_name func_some_entity
 extends ValveIONode
@@ -12,6 +13,8 @@ extends ValveIONode
 # SolidClass means it's a brush entity
 # PointClass means it's a point entity
 ```
+
+All entity classes you can find [here](https://developer.valvesoftware.com/wiki/FGD#Class_Types_and_Properties). Options for appearance can be found below.
 
 ## Flags
 
@@ -55,6 +58,15 @@ Also you can change the property name in the FGD file by adding a value to `@exp
 ## @exposed Custom Name
 var property_5: float = 1.0;
 ```
+
+You can specify specific type for the exposed property via `@type`. In this example the property `model_path` will be presented as field for model:
+```gdscript
+## @type studio
+var model_path: String:
+  get: return entity.get("model_path", "");
+```
+
+More about FGD types [here](https://developer.valvesoftware.com/wiki/FGD#Entity_Properties) 
 
 ## Outputs
 Signals will be presented as outputs
