@@ -143,7 +143,7 @@ Reference:
 Means that all outputs and reparents are ready to use. Use this method instead of `_ready`.
 
 <a id=_apply_entity></a>
-### _apply_entity(entityData: Dictionary, vmfNode: VMFNode)
+### _apply_entity(entity_structure: Dictionary)
 This method called by VMFNode during import entities and needs to make some setup for entities,
 such as assigning brushes, generation collisions and so on.  
 
@@ -151,8 +151,8 @@ Don't forget to call `super._apply_entity` before making any changes in the node
 
 #### Example
 ```gdscript
-func _apply_entity(entityInfo: Dictionary):
-	super._apply_entity(entityInfo, vmfNode);
+func _apply_entity(entity_structure: Dictionary):
+	super._apply_entity(entity_structure);
 
 	# Getting a mesh from the solid data of the entity and assigning
 	var mesh = get_mesh();
