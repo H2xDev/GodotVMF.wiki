@@ -101,9 +101,9 @@ Once you defined everything you need in your entity the FGD file named as the pr
 ```vdf
 @SolidClass base(Targetname, Origin, Angles)  = func_some_entity: "Description of the entity" [
 	spawnflags(Flags) = [
-		2 : "Start Disabled" : 0
-		4 : "Some Flag" : 0
-		8 : "Another One" : 0
+		1 : "Start Disabled" : 0
+		2 : "Some Flag" : 0
+		4 : "Another One" : 0
 	]
 
 	property_1(integer) : "Property 1" : "10" : "Description (comments started with ##) of the property will be moved into the FGD as well"
