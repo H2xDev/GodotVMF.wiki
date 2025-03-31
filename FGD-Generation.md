@@ -18,14 +18,14 @@ All entity classes you can find [here](https://developer.valvesoftware.com/wiki/
 
 ## Flags
 
-All constants started with prefix `FLAG_` will be identified as flags
+All constants started with prefix `FLAG_` will be identified as flags. 
 
 ```gdscript
 # func_some_entity.gd
 
 const FLAG_START_DISABLED = 1
 const FLAG_SOME_FLAG = 2
-const FLAG_ANOTHER_ONE = 3
+const FLAG_ANOTHER_ONE = 4
 ```
 
 ## Properties
