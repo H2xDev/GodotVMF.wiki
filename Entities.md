@@ -56,7 +56,7 @@ func _entity_ready():
 		sound = load("res://Assets/Sounds/" + entity.sound);
 
 	if "locked_sound" in entity:
-		locked_sound= load("res://Assets/Sounds/" + entity.locked_sound);
+		locked_sound = load("res://Assets/Sounds/" + entity.locked_sound);
 
 # This method will be called during import
 func _apply_entity(entity_structure: Dictionary):
