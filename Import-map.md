@@ -16,20 +16,27 @@ The collision of the imported map is separated by surface props. It needed in ca
 > [!important]
 > Add `$surfaceprop` field into VMT or `surfaceprop` into the metadata section of a Godot material before import a map. 
 
-## Material's compile properties (since 2.1)
+## Material's compile properties
 Some materials can have `compile` properties starts with `%` (%compilenodraw, %compileclip and so on). You can modify the import behavior by adding a global [singleton](https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html) called `VMFExtendTransformer` in `@tool` mode.
 
 ```gdscript
 @tool
 extends Node
 
-var norender_compileclip = true; # All faces with this compile property will be ignored.
-var norender_compilenodraw = true;
-var norender_compilesky = true;
-var norender_compileplayerclip = true;
-var norender_compilenpcclip = true;
+# All faces with this compile property will be ignored.
+const norender = [
+	'compileclip',
+	'compilenodraw',
+	'compilesky',
+	'npcclip',
+	'compileplayerclip',
+	'compilenpcclip',
+];
 
-var nocollision_compilesky = true; # Collision for material that has this compile property will be removed
+# Collision for material that has this compile property will be removed
+const nocollision = [
+	'compilesky',
+];
 
 ## Modify solid node that has compileplayerclip property
 func compileplayerclip(solid: StaticBody3D):
