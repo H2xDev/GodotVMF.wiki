@@ -271,3 +271,9 @@ Returns Transform3D of entity
 <a id=get_entity_basis></a>
 ### get_entity_basis(entity_structure: Dictionary) -> Basis [static]
 Returns Basis of entity
+
+## Prop entities
+To make prop entities creation a bit easier you can just inherit your entity from `prop_studio` instead `ValveIONode`.
+### Properties
+- `model_instance: MeshInstance3D`
+- `model: String`
