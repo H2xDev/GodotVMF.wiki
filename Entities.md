@@ -275,5 +275,5 @@ Returns Basis of entity
 ## Prop entities
 To make prop entities creation a bit easier you can just inherit your entity from `prop_studio` instead `ValveIONode`.
 ### Properties
-- `model_instance: MeshInstance3D`
-- `model: String`
+- `model_instance: MeshInstance3D` - The mesh instance with the target model
+- `model: String` - The path to the model
