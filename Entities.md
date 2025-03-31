@@ -6,7 +6,12 @@ All entities should be in `@tool` mode, extended from [`ValveIONode`](#valveiono
 3. Try to import your map with entity.
 
 > [!NOTE]
-> Inputs of entities are just methods with a single parameter that passed from outputs  
+> Inputs of entities are just methods with a single parameter that passed from outputs.  
+> The input method **MUST** have one parameter. In case you don't need a parameter just write `_void = null`  
+> ```gdscript
+> func SomeInput(_void = null): 
+>	# Do something
+> ```
 
 > [!IMPORTANT]
 > Outputs should be called by method `trigger_output` (from signal for example)
