@@ -25,7 +25,7 @@ All constants started with prefix `FLAG_` will be identified as flags
 
 const FLAG_START_DISABLED = 1
 const FLAG_SOME_FLAG = 2
-const FLAG_ANOTHER_ONE = 4
+const FLAG_ANOTHER_ONE = 3
 ```
 
 ## Properties
@@ -101,9 +101,9 @@ Once you defined everything you need in your entity the FGD file named as the pr
 ```vdf
 @SolidClass base(Targetname, Origin, Angles)  = func_some_entity: "Description of the entity" [
 	spawnflags(Flags) = [
-		0 : "Start Disabled" : 1
-		1 : "Some Flag" : 2
-		2 : "Another One" : 4
+		2 : "Start Disabled" : 0
+		4 : "Some Flag" : 0
+		8 : "Another One" : 0
 	]
 
 	property_1(integer) : "Property 1" : "10" : "Description (comments started with ##) of the property will be moved into the FGD as well"
