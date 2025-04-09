@@ -29,7 +29,7 @@ const FLAG_ANOTHER_ONE = 4
 ```
 
 ## Properties
-Properties that has `## @exposed` will be exposed into the FGD file with specified types.
+Properties that have `## @exposed` will be exposed into the FGD file with specified types.
 ```gdscript
 # func_some_entity.gd
 
