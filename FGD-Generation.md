@@ -16,6 +16,9 @@ extends ValveIONode
 
 All entity classes you can find [here](https://developer.valvesoftware.com/wiki/FGD#Class_Types_and_Properties). Options for appearance can be found below.
 
+> [!IMPORTANT]
+> Don't leave an empty line between class/property/method definition and the markers itself otherwise they won't shown in the FGD file
+
 ## Flags
 
 All constants started with prefix `FLAG_` will be identified as flags. 
