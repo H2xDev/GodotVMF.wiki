@@ -17,6 +17,8 @@ If enabled then the importer will use scale from the config, otherwise it will u
 ### Additional rotation
 If you noticed that the imported model has wrong orientation, you can fix the orientation by using this field and reimport.
 
-### Materials root [DEPRECATED]
 ### Occlusion culling
 If you use occlusion culling you can enable occluder for the model. It takes collision model for occluder generation in case `Primitive Occluder` is disabled. In case `Primitive Occluder` enabled then instead of using collision model it just create a cube with specified `Primitive Occluder Scale`.
+
+## Skins
+You can apply a skin only via GDScript by using `MDLMeshGenerator.apply_skin(mesh_instance: MeshInstance3D, skin_index: int)`. This method can be applied only on MeshInstances3D created by the importer. See example [here](https://github.com/H2xDev/GodotVMF/blob/master/addons/godotvmf/entities/prop_static.gd#L15).
