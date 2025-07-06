@@ -1,5 +1,5 @@
 - [Home](Home)
-- [Installation](Installation)
+- [Installation Guide](Installation-Guide)
 - [Import map](Import-map)
 - [Materials](Materials)
 - [Models](Models)
