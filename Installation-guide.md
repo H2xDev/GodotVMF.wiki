@@ -26,12 +26,35 @@ There are two options:
 
 ![изображение](https://github.com/user-attachments/assets/bb605b7e-e71b-42c5-8b24-f53890d5675b)
 
+5. But that's not all! Now we need to go and enable plugins.
+Go to the Project -> Project Settings tab.
+
+![изображение](https://github.com/user-attachments/assets/cb0c42f5-86b9-41ff-9db2-422b7af98d25)
+
+In the window that opens, go to the Plugins tab and enable all the checkboxes.
+
+![изображение](https://github.com/user-attachments/assets/365e6b6b-e723-4429-923b-de1766df3dac)
+
+You will see windows with reimporting assets - this is normal, wait for the download to finish.
+
+![изображение](https://github.com/user-attachments/assets/ade1325c-aeb3-4fe1-b415-d86bb0e5c16a)
+
+6. Now we save all scenes and restart the project.
+
+7. After restarting the example project, the scene should open without problems:
+
+![изображение](https://github.com/user-attachments/assets/8a70cbc5-d4fd-4680-bb5c-0834056d31dc)
+
+8. Great, we installed the plugin itself, but unfortunately that's not all.
+In the console we see an error:
+
+`ERROR: core/variant/variant_utility.cpp:1098 - vtfcmd not set in vmf.config.json`
+
+This error is related to the plugin config file settings.
+Read more about Hammer settings and the config file below in this article.
 
 
-
-5. 
-
-Manual-Github way:
+### Manual-Github way:
 
 Move the `addons/godotvmf` folder into the same folder of your project and activate it in your project settings. 
 > [!IMPORTANT]
