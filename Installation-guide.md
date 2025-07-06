@@ -87,7 +87,12 @@ GodotVMF - Material Sync - is a plugin that automatically converts all godot mat
 - Hammer VMF Directory - `path_to_your_project/mapsrc` - usually some Source Engine developers create `mapsrc` folder where sources of maps are placed
 - Prefab Directory - `path_to_your_project/mapsrc/prefabs`
 
-5. You're all set!
+5. That's it!
+
+>[!IMPORTANT]
+> You can also set Run Map settings to launch levels for testing directly without leaving Hammer:
+> 
+> https://github.com/H2xDev/GodotVMF/wiki/Launch-maps-from-hammer
 
 ## Third step - Config file
 Before work with the plugin you can create in the root of the project a file `vmf.config.json`.
