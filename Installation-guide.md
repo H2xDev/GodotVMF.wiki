@@ -33,7 +33,12 @@ Go to the Project -> Project Settings tab.
 
 In the window that opens, go to the Plugins tab and enable the checkboxes you need.
 
-**Warning! Material Sync is an experimental tool, use with caution!**
+> [!IMPORTANT]
+> Material Sync is an optional helper tool.
+> 
+> It is not needed for the main part of the plugin to work.
+> 
+> See more: https://github.com/H2xDev/GodotVMF/wiki/Materials#Material-sync
 
 ![изображение](https://github.com/user-attachments/assets/05209eba-7806-4d3c-9ef3-6e3885ac709e)
 
@@ -48,13 +53,16 @@ You will see windows with reimporting assets - this is normal, wait for the down
 
 ![изображение](https://github.com/user-attachments/assets/8a70cbc5-d4fd-4680-bb5c-0834056d31dc)
 
-8. Great, we installed the plugin itself, but unfortunately that's not all.
-In the console we see an error:
+8. Great, we've installed the plugin itself!
+At this point, you can already use it with the default settings, but it is recommended to read the rest of the article about configuring Hammer and the plugin config file.
+
+9. If you see this error in the console:
 
 `ERROR: core/variant/variant_utility.cpp:1098 - vtfcmd not set in vmf.config.json`
 
-This error is related to the plugin config file settings.
-Read more about Hammer settings and the config file below in this article.
+Then you need to add a line with the path to vtfcmd to the plugin config file.
+This happens if you have enabled the material-sync tool.
+More info here: https://github.com/H2xDev/GodotVMF/wiki/Materials#Material-sync
 
 
 ### Manual-Github way:
@@ -85,9 +93,10 @@ GodotVMF - Material Sync - is a plugin that automatically converts all godot mat
 Before work with the plugin you can create in the root of the project a file `vmf.config.json` (it's not necessary actually).
 
 Default config:  
-```json
+```jsonc
 {
 	"gameinfo_path": "res://",
+        "vtfcmd": "res://tools/vtfcmd/VTFCmd.exe", // ONLY IF YOU USE THE MATERIAL-SYNC TOOL!
 
 	"import": {
 		"scale": 0.02,
