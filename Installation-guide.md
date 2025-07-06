@@ -90,7 +90,9 @@ GodotVMF - Material Sync - is a plugin that automatically converts all godot mat
 5. You're all set!
 
 ## Third step - Config file
-Before work with the plugin you can create in the root of the project a file `vmf.config.json` (it's not necessary actually).
+Before work with the plugin you can create in the root of the project a file `vmf.config.json`.
+>[!IMPORTANT]
+> In the latest versions of the plugin (and without using materials-sync), the presence of this file is not required - default settings will be taken.
 
 Default config:  
 ```jsonc
