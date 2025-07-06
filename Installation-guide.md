@@ -44,7 +44,7 @@ You will see windows with reimporting assets - this is normal, wait for the down
 
 6. Now we save all scenes and restart the project.
 
-7. After restarting the example project, the scene should open without problems:
+7. After restarting the project, the example scene should open without any problems:
 
 ![изображение](https://github.com/user-attachments/assets/8a70cbc5-d4fd-4680-bb5c-0834056d31dc)
 
