@@ -31,9 +31,12 @@ Go to the Project -> Project Settings tab.
 
 ![изображение](https://github.com/user-attachments/assets/cb0c42f5-86b9-41ff-9db2-422b7af98d25)
 
-In the window that opens, go to the Plugins tab and enable all the checkboxes.
+In the window that opens, go to the Plugins tab and enable the checkboxes you need.
 
-![изображение](https://github.com/user-attachments/assets/365e6b6b-e723-4429-923b-de1766df3dac)
+**Warning! Material Sync is an experimental tool, use with caution!**
+
+![изображение](https://github.com/user-attachments/assets/05209eba-7806-4d3c-9ef3-6e3885ac709e)
+
 
 You will see windows with reimporting assets - this is normal, wait for the download to finish.
 
@@ -63,7 +66,7 @@ Move the `addons/godotvmf` folder into the same folder of your project and activ
 
 GodotVMF - Material Sync - is a plugin that automatically converts all godot materials in `target_folder` into VMT/VTF. Don't turn it on if you don't need this feature. [See more](Materials#Material-sync)
 
-## Hammer configuration
+## Second step - Hammer configuration
 1. Download Source SDK Base 2013 Singleplayer
 
 2. Download [Hammer++](https://ficool2.github.io/HammerPlusPlus-Website/) and put all files into `SteamFolder/steamapps/common/Source SDK Base 2013 Singleplayer/hl2/bin`
@@ -78,7 +81,7 @@ GodotVMF - Material Sync - is a plugin that automatically converts all godot mat
 
 5. You're all set!
 
-## Config file
+## Third step - Config file
 Before work with the plugin you can create in the root of the project a file `vmf.config.json` (it's not necessary actually).
 
 Default config:  
