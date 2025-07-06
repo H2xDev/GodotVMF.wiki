@@ -1,3 +1,38 @@
+## First step - installing main part of the plugin
+There are two options:
+* quick and easy installation via AssetLib (stable version);
+* manual installation from Github (you can get experimental versions of the plugin).
+
+### AssetLib way:
+1. Open your Godot project, go to AssetLib tab, click on the GodotVMF and click download:
+
+![изображение](https://github.com/user-attachments/assets/17338d8a-e24e-4597-b37a-c3eff2293935)
+
+2. Wait until the plugin finishes loading:
+
+![изображение](https://github.com/user-attachments/assets/6afc1361-1551-4727-a2ad-5beb79e811d4)
+
+3. When the download is complete, you will see a window like this with a scary red inscription.
+
+**Don't worry, this is completely fine!**
+
+**Just click the "Install" button.**
+
+![изображение](https://github.com/user-attachments/assets/903ef56b-bafb-4314-a0e6-8f99d693ea6a)
+
+4. After installation you will see a window about successful installation, but at the same time you will see a bunch of terrible red errors in the console.
+
+**Don't worry, this is also normal :)**
+
+![изображение](https://github.com/user-attachments/assets/bb605b7e-e71b-42c5-8b24-f53890d5675b)
+
+
+
+
+5. 
+
+Manual-Github way:
+
 Move the `addons/godotvmf` folder into the same folder of your project and activate it in your project settings. 
 > [!IMPORTANT]
 > Possibly you'll have errors once you installed the plugin. Just restart the project.  
