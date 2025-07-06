@@ -4,10 +4,9 @@ Let's assume you want to launch a map you made like on Source Engine. Create a s
 1. Open Tools -> Options -> Build programs tab. In `Game Executable` specify path to the Godot Engine launcher.
 
 For example:
-
 `$SteamUserDir\Godot Engine\Godot_v4.4.1-stable_win64.exe`
 
-1. Open Run Map window (F9).
+2. Open Run Map window (F9).
     - Click "Edit" and add new configuration.
     - Select the created configuration in `Configurations` field
     - Click "New" and add into `Command` field this - `$game_exe`
