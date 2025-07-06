@@ -5,7 +5,7 @@ Let's assume you want to launch a map you made like on Source Engine. Create a s
 
 For example:
 
-'$SteamUserDir\Godot Engine\Godot_v4.4.1-stable_win64.exe'
+`$SteamUserDir\Godot Engine\Godot_v4.4.1-stable_win64.exe`
 
 1. Open Run Map window (F9).
     - Click "Edit" and add new configuration.
