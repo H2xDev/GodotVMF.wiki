@@ -75,9 +75,9 @@ Move the `addons/godotvmf` folder into the same folder of your project and activ
 GodotVMF - Material Sync - is a plugin that automatically converts all godot materials in `target_folder` into VMT/VTF. Don't turn it on if you don't need this feature. [See more](Materials#Material-sync)
 
 ## Second step - Hammer configuration
-1. Download Source SDK Base 2013 Singleplayer
+1. Download Source SDK Base 2013 (Singleplayer or Multiplayer).
 
-2. Download [Hammer++](https://ficool2.github.io/HammerPlusPlus-Website/) and put all files into `SteamFolder/steamapps/common/Source SDK Base 2013 Singleplayer/hl2/bin`
+2. Download [Hammer++](https://ficool2.github.io/HammerPlusPlus-Website/) and put all files into SDK Base 'hl2/bin' folder, for example: `SteamFolder/steamapps/common/Source SDK Base 2013 Singleplayer/hl2/bin`
 
 3. Download [the blank mod folder](https://drive.google.com/drive/folders/1Vitm-praILoZvS5oDnv6yxtsW7pLSBtq) and put everything inside your project
 
