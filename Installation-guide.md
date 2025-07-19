@@ -40,6 +40,12 @@ In the window that opens, go to the Plugins tab and enable the checkboxes you ne
 > 
 > See more: https://github.com/H2xDev/GodotVMF/wiki/Materials#Material-sync
 
+> [!IMPORTANT]
+> FGD Generator is an optional helper tool.
+> 
+> It is not needed for the main part of the plugin to work.
+
+
 ![изображение](https://github.com/user-attachments/assets/05209eba-7806-4d3c-9ef3-6e3885ac709e)
 
 
