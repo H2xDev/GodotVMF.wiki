@@ -84,8 +84,20 @@ GodotVMF - Material Sync - is a plugin that automatically converts all godot mat
 1. Download Source SDK Base 2013 (Singleplayer or Multiplayer).
 
 2. Download [Hammer++](https://ficool2.github.io/HammerPlusPlus-Website/) and put all files into SDK Base 'hl2/bin' folder, for example: `SteamFolder/steamapps/common/Source SDK Base 2013 Singleplayer/hl2/bin`
+> [!IMPORTANT]
+> A regular Hammer should work too, but stability is not guaranteed.
+> 
+> The processing speed will be slower, the quality of the final geometry will be worse (vertex locations). This is because the brush geometry data format in the VMF file is slightly different.
 
-3. Download [the blank mod folder](https://drive.google.com/drive/folders/1Vitm-praILoZvS5oDnv6yxtsW7pLSBtq) and put everything inside your project
+3. Download [the blank mod folder](https://drive.google.com/drive/folders/1Vitm-praILoZvS5oDnv6yxtsW7pLSBtq) and put everything inside your project.
+>[!WARNING]
+> If you have issues with Hammer work - it may be related to shaders from the blank mod.
+> 
+> To fix these issues, replace the shaders from the blank mod with the current shaders of the project's 'hl2_misc_dir.vpk' from which you take Hammer.
+> 
+> For example, 'Team Fortress 2\hl2\hl2_misc_dir.vpk\shaders' or 'Half-Life 2\hl2\hl2_misc_dir.vpk\shaders'
+> 
+> To open .vpk files you can use [GCFScape](https://nemstools.github.io/pages/GCFScape-Download.html) or [VPKEdit](https://github.com/craftablescience/VPKEdit/releases/latest) (recommended).
 
 4. Launch Hammer++ and configure it (Tools -> Options):
 - Game Executable Directory - `path_to_your_project`
