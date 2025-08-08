@@ -1,3 +1,5 @@
+[Quick Setup Tutorial](https://www.youtube.com/watch?v=QqeAfOaABUI)
+
 ## First step - installing main part of the plugin
 There are two options:
 * quick and easy installation via AssetLib (stable version);
