@@ -5,7 +5,7 @@ By turning on plugin `GodotVMF - FGD Generator` you'll be able to generate FGD f
 
 ## @entity SolidClass
 ## @base Targetname, Origin, Angles
-## @appearance iconsprite('editor/info_target.vmt')
+## @appearance iconsprite("editor/info_target.vmt")
 ## Description of the entity
 class_name func_some_entity
 extends ValveIONode
