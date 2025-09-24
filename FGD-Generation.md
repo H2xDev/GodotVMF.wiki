@@ -102,7 +102,7 @@ func remove_entity(target_destination): pass; # Will be represented as RemoveEnt
 Once you defined everything you need in your entity the FGD file named as the project name will be automatically created in the root of the project:
 
 ```vdf
-@SolidClass base(Targetname, Origin, Angles) iconsprite('editor/info_target.vmt') = func_some_entity: "Description of the entity" [
+@SolidClass base(Targetname, Origin, Angles) iconsprite("editor/info_target.vmt") = func_some_entity: "Description of the entity" [
 	spawnflags(Flags) = [
 		1 : "Start Disabled" : 0
 		2 : "Some Flag" : 0
