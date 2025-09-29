@@ -57,14 +57,6 @@ You will see windows with reimporting assets - this is normal, wait for the down
 8. Great, we've installed the plugin itself!
 At this point, you can already use it with the default settings, but it is recommended to read the rest of the article about configuring Hammer and the plugin config file.
 
-9. If you see this error in the console:
-
-`ERROR: core/variant/variant_utility.cpp:1098 - vtfcmd not set in vmf.config.json`
-
-Then you need to add a line with the path to vtfcmd to the plugin config file.
-This happens if you have enabled the material-sync tool.
-More info here: https://github.com/H2xDev/GodotVMF/wiki/Materials#Material-sync
-
 
 ### Manual-Github way:
 
