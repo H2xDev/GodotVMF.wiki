@@ -21,7 +21,7 @@ If you noticed that the imported model has wrong orientation, you can fix the or
 If you use occlusion culling you can enable occluder for the model. It takes collision model for occluder generation in case `Primitive Occluder` is disabled. In case `Primitive Occluder` enabled then instead of using collision model it just create a cube with specified `Primitive Occluder Scale`.
 
 ## Skins
-You can apply a skin only via GDScript by using `MDLCombiner.apply_skin(mesh_instance: MeshInstance3D, skin_index: int)`. This method can be applied only on MeshInstances3D created by the importer. See example [here](https://github.com/H2xDev/GodotVMF/blob/master/addons/godotvmf/entities/prop_static.gd#L15).
+You can apply a skin only via GDScript by using `MDLCombiner.apply_skin(mesh_instance: MeshInstance3D, skin_index: int)`. This method can be applied only on MeshInstances3D created by the importer. See example [here](https://github.com/H2xDev/GodotVMF/blob/master/addons/godotvmf/entities/prop_static.gd#L29).
 
 >[!important]
 > In version below 2.1.7 use `MDLMeshGenerator` instead `MDLCombiner`
