@@ -5,7 +5,8 @@ This plugin adds almost full VMT/VTF file support with some extensions. VMT file
 > [!NOTE]
 > If you create a Godot Material (`*.tres`) that has the same name and path as some `*.vmt` file then the importer will use **the Godot's one instead.**
 
-You can convert all textures you need to VTF via [VTFEdit Reloaded](https://github.com/Sky-rym/VTFEdit-Reloaded)
+You can convert all materials you need into VMT and VTF via the following context menu:
+<p align="center"><img width="393" height="111" alt="image" src="https://github.com/user-attachments/assets/3705a0a8-5596-4fd4-bd8f-a345b0d40fe9" /></p>
 
 ## Additional properties for VMT for use in Godot
 ```VDF
@@ -22,6 +23,7 @@ You can convert all textures you need to VTF via [VTFEdit Reloaded](https://gith
   $emissioncolor "0 255 0 255"
   $emissionenergy 10.3
   $emissionoperator 0 // 0 - add, 1 - multiply
+  $texturefilter LINEAR_WITH_MIPMAPS // or NEAREST, LINEAR, NEAREST_WITH_MIPMAPS, NEAREST_WITH_MIPMAPS_ANISOTROPIC, LINEAR_WITH_MIPMAPS_ANISOTROPIC
 
   $shader "res://path_to_shader" // By specifying this VMT becomes a ShaderMaterial instead of StandardMaterial3D
   $nextpass "res://path_to_next_pass_shader" // Adds VMTShaderBasedMaterial into the `next_pass` property
