@@ -36,7 +36,7 @@ static func setup(entity_structure: Dictionary, instance: SomeEntity):
 ```gdscript
 ## func_button.gd
 @tool
-extends ValveIONode
+extends VMFEntityNode
 
 signal interact();
 signal OnUseLocked();
@@ -66,9 +66,7 @@ func _entity_ready():
 		locked_sound = load("res://Assets/Sounds/" + entity.locked_sound);
 
 # This method will be called during import
-func _apply_entity(entity_structure: Dictionary):
-	super._apply_entity(entity_structure);
-
+func _entity_setup(e: VMFEntity):
 	# Getting entity's brush geometry and assigning it
 	var mesh = get_mesh();
 	$MeshInstance3D.set_mesh(mesh);
@@ -110,7 +108,7 @@ In case you don't want to place some entities inside the entities folder you can
 }
 ```
 
-## ValveIONode
+## VMFEntityNode
 The Base of all entities. Contains I/O logic and some useful methods for entities.  
 
 All entities extends from this node will always have these inputs so you don't need to define it.
@@ -121,7 +119,7 @@ All entities extends from this node will always have these inputs so you don't n
 
 Reference:
 * [_entity_ready](#_entity_ready)
-* [_apply_entity](#_apply_entity)
+* [_entity_setup](#_entity_setup)
 * [has_flag](#has_flag)
 * [trigger_output](#trigger_output)
 * [get_mesh](#get_mesh)
@@ -144,18 +142,14 @@ Reference:
 ### _entity_ready()
 Means that all outputs and reparents are ready to use. Use this method instead of `_ready`.
 
-<a id=_apply_entity></a>
-### _apply_entity(entity_structure: Dictionary)
+<a id=_entity_setup></a>
+### _entity_setup(e: VMFEntity)
 This method called by VMFNode during import entities and needs to make some setup for entities,
 such as assigning brushes, generation collisions and so on.  
 
-Don't forget to call `super._apply_entity` before making any changes in the node.
-
 #### Example
 ```gdscript
-func _apply_entity(entity_structure: Dictionary):
-	super._apply_entity(entity_structure);
-
+func _entity_setup(e: VMFEntity):
 	# Getting a mesh from the solid data of the entity and assigning
 	var mesh = get_mesh();
 	$MeshInstance3D.set_mesh(mesh);
@@ -194,8 +188,7 @@ Returns entity's solids as ArrayMesh. `cleanup` means that the mesh will be clea
 
 #### Example
 ```gdscript
-func _apply_entity(entity_structure: Dictionary):
-	super._apply_entity(entity_structure);
+func _entity_setup(e: VMFEntity):
 	$mesh_instance.mesh = get_mesh(); # Will return ready-to-use mesh with removed ignored faces and generated LODs
 ```
 
@@ -207,8 +200,7 @@ Uses CSGMesh for shape generation
 #### Example
 ```gdscript
 ## $body is a StaticBody3D
-func _apply_entity(entity_structure: Dictionary):
-	super._apply_entity(entity_structure);
+func _entity_setup(e: VMFEntity):
 	$body/mesh.mesh = get_mesh();
 	$body/collision_shape.shape = get_entity_shape();
 ```
