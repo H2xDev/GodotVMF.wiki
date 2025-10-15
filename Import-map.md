@@ -17,7 +17,7 @@ The collision of the imported map is separated by surface props. It needed in ca
 > Add `$surfaceprop` field into VMT or `surfaceprop` into the metadata section of a Godot material before import a map. 
 
 ## Material's compile properties
-Some materials can have `compile` properties starts with `%` (%compilenodraw, %compileclip and so on). You can modify the import behavior by adding a global [singleton](https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html) called `VMFExtendTransformer` in `@tool` mode.
+Some materials can have `compile` properties starts with `%` (%compilenodraw, %compileclip and so on). You can modify the import behavior by adding a global [singleton](https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html) called `VMFExtendGeometryCorrector` in `@tool` mode.
 
 ```gdscript
 @tool
