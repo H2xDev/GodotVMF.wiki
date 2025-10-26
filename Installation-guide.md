@@ -12,7 +12,7 @@ There are two options:
 
 2. When the download is complete, you will see a window like this. Click install.
 
-<img width="627" height="682" alt="изображение" src="https://github.com/user-attachments/assets/e005cd5c-fd8d-445e-9ccf-a21311863c0c" />
+<img width="627" alt="изображение" src="https://github.com/user-attachments/assets/e005cd5c-fd8d-445e-9ccf-a21311863c0c" />
 
 3. After installation you will see a window about successful installation. 
 
@@ -29,7 +29,7 @@ In the window that opens, go to the Plugins tab and enable the checkboxes you ne
 > 
 > It is not needed for the main part of the plugin to work.
 
-<img width="549" height="216" alt="изображение" src="https://github.com/user-attachments/assets/fcd06700-9226-43e7-8194-b7a1ab80f862" />
+<img width="549" alt="изображение" src="https://github.com/user-attachments/assets/fcd06700-9226-43e7-8194-b7a1ab80f862" />
 
 4. Great, we've installed the plugin itself!
 At this point, you can already use it with the default settings, but it is recommended to read the rest of the article about configuring Hammer and plugin.
@@ -52,11 +52,11 @@ That's it!
 
 3. Download [the blank mod folder](https://drive.google.com/drive/folders/1Vitm-praILoZvS5oDnv6yxtsW7pLSBtq) and put everything inside your project like this:
 
-<img width="683" height="379" alt="изображение" src="https://github.com/user-attachments/assets/9e4258b2-dd42-41d3-a28f-9d657c3ef20d" />
+<img width="683" alt="изображение" src="https://github.com/user-attachments/assets/9e4258b2-dd42-41d3-a28f-9d657c3ef20d" />
 
 Probably you will se a bunch of errors, it's kind of okay:
 
-<img width="1324" height="693" alt="изображение" src="https://github.com/user-attachments/assets/9ec079a3-4099-4035-b504-5ccc8a9b74aa" />
+<img width="1324" alt="изображение" src="https://github.com/user-attachments/assets/9ec079a3-4099-4035-b504-5ccc8a9b74aa" />
 
 
 >[!WARNING]
@@ -87,7 +87,7 @@ Before work with the plugin you can tweak it in the Project Settings.
 >[!IMPORTANT]
 > Don't forget to enable Advanced Settings switch!
 
-<img width="1203" height="732" alt="изображение" src="https://github.com/user-attachments/assets/f9825a6a-c1c7-4484-b183-ed60f67bd601" />
+<img width="1203" alt="изображение" src="https://github.com/user-attachments/assets/f9825a6a-c1c7-4484-b183-ed60f67bd601" />
 
 - `Gameinfo Path` - The source mod path where resources placed to work with hammer.
 
