@@ -50,7 +50,15 @@ That's it!
 > 
 > The processing speed will be slower, the quality of the final geometry will be worse (vertex locations). This is because the brush geometry data format in the VMF file is slightly different.
 
-3. Download [the blank mod folder](https://drive.google.com/drive/folders/1Vitm-praILoZvS5oDnv6yxtsW7pLSBtq) and put everything inside your project.
+3. Download [the blank mod folder](https://drive.google.com/drive/folders/1Vitm-praILoZvS5oDnv6yxtsW7pLSBtq) and put everything inside your project like this:
+
+<img width="683" height="379" alt="изображение" src="https://github.com/user-attachments/assets/9e4258b2-dd42-41d3-a28f-9d657c3ef20d" />
+
+Probably you will se a bunch of errors, it's kind of okay:
+
+<img width="1324" height="693" alt="изображение" src="https://github.com/user-attachments/assets/9ec079a3-4099-4035-b504-5ccc8a9b74aa" />
+
+
 >[!WARNING]
 > If you have issues with Hammer work - it may be related to shaders from the blank mod.
 > 
@@ -73,54 +81,15 @@ That's it!
 > 
 > https://github.com/H2xDev/GodotVMF/wiki/Launch-maps-from-hammer
 
-## Third step - Config file
-Before work with the plugin you can create in the root of the project a file `vmf.config.json`.
+## Third step - Project Settings (optional)
+Before work with the plugin you can tweak it in the Project Settings.
+
 >[!IMPORTANT]
-> In the latest versions of the plugin (and without using materials-sync), the presence of this file is not required - default settings will be taken.
+> Don't forget to enable Advanced Settings switch!
 
-Default config:  
-```jsonc
-{
-	"gameinfo_path": "res://",
-        "vtfcmd": "res://tools/vtfcmd/VTFCmd.exe", // ONLY IF YOU USE THE MATERIAL-SYNC TOOL!
+<img width="1203" height="732" alt="изображение" src="https://github.com/user-attachments/assets/f9825a6a-c1c7-4484-b183-ed60f67bd601" />
 
-	"import": {
-		"scale": 0.02,
-		"generate_collision": true,
-		"generate_lightmap_uv2": true,
-		"lightmap_texel_size": 0.4,
-		"instances_folder": "res://instances",
-		"entities_folder": "res://entities",
-		"geometry_folder": "res://geometry",
-		"use_navigation_mesh": true,
-		"navigation_mesh_preset": "res://presets/navigation_mesh.tres",
-		"entity_aliases": {
-			"npc_ghost": "res://objects/npc_ghost/npc_ghost.tscn"
-		}
-	},
-
-	"models": {
-		"import": true,
-		"lightmap_texel_size": 0.4,
-		"target_folder": "res://"
-	},
-
-	"materials": {
-		"import_mode": 1,
-		"ignore": [
-			"TOOLS/TOOLSNODRAW",
-			"TOOLS/TOOLSSKYBOX",
-			"TOOLS/TOOLSINVISIBLE"
-		],
-		"fallback_material": null,
-		"default_texture_size": 512,
-		"target_folder": "res://materials"
-	}
-}
-
-```
-
-- `gameinfo_path` - The source mod path where resources placed to work with hammer.
+- `Gameinfo Path` - The source mod path where resources placed to work with hammer.
 
 - `import`
     - `scale` - In case you need to convert Valve's metrics to yours.
