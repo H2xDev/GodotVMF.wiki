@@ -10,25 +10,14 @@ There are two options:
 
 ![изображение](https://github.com/user-attachments/assets/17338d8a-e24e-4597-b37a-c3eff2293935)
 
-2. Wait until the plugin finishes loading:
+2. When the download is complete, you will see a window like this. Click install.
 
-![изображение](https://github.com/user-attachments/assets/6afc1361-1551-4727-a2ad-5beb79e811d4)
+<img width="627" height="682" alt="изображение" src="https://github.com/user-attachments/assets/e005cd5c-fd8d-445e-9ccf-a21311863c0c" />
 
-3. When the download is complete, you will see a window like this with a scary red inscription.
+3. After installation you will see a window about successful installation. 
 
-**Don't worry, this is completely fine!**
+But that's not all! Now we need to go Project Settings and enable plugins.
 
-**Just click the "Install" button.**
-
-![изображение](https://github.com/user-attachments/assets/903ef56b-bafb-4314-a0e6-8f99d693ea6a)
-
-4. After installation you will see a window about successful installation, but at the same time you will see a bunch of terrible red errors in the console.
-
-**Don't worry, this is also normal :)**
-
-![изображение](https://github.com/user-attachments/assets/bb605b7e-e71b-42c5-8b24-f53890d5675b)
-
-5. But that's not all! Now we need to go and enable plugins.
 Go to the Project -> Project Settings tab.
 
 ![изображение](https://github.com/user-attachments/assets/cb0c42f5-86b9-41ff-9db2-422b7af98d25)
@@ -40,37 +29,24 @@ In the window that opens, go to the Plugins tab and enable the checkboxes you ne
 > 
 > It is not needed for the main part of the plugin to work.
 
+<img width="549" height="216" alt="изображение" src="https://github.com/user-attachments/assets/fcd06700-9226-43e7-8194-b7a1ab80f862" />
 
-![изображение](https://github.com/user-attachments/assets/05209eba-7806-4d3c-9ef3-6e3885ac709e)
-
-
-You will see windows with reimporting assets - this is normal, wait for the download to finish.
-
-![изображение](https://github.com/user-attachments/assets/ade1325c-aeb3-4fe1-b415-d86bb0e5c16a)
-
-6. Now we save all scenes and restart the project.
-
-7. After restarting the project, the example scene should open without any problems:
-
-![изображение](https://github.com/user-attachments/assets/8a70cbc5-d4fd-4680-bb5c-0834056d31dc)
-
-8. Great, we've installed the plugin itself!
-At this point, you can already use it with the default settings, but it is recommended to read the rest of the article about configuring Hammer and the plugin config file.
+4. Great, we've installed the plugin itself!
+At this point, you can already use it with the default settings, but it is recommended to read the rest of the article about configuring Hammer and plugin.
 
 
 ### Manual-Github way:
+Move the `addons/godotvmf` folder into the same folder of your project and activate it in your project settings.
 
-Move the `addons/godotvmf` folder into the same folder of your project and activate it in your project settings. 
-> [!IMPORTANT]
-> Possibly you'll have errors once you installed the plugin. Just restart the project.  
-> Project -> Reload Current Project
+That's it!
+
 
 ## Second step - Hammer configuration
 1. Download Source SDK Base 2013 (Singleplayer or Multiplayer).
 
 2. Download [Hammer++](https://ficool2.github.io/HammerPlusPlus-Website/) and put all files into SDK Base 'hl2/bin' folder, for example: `SteamFolder/steamapps/common/Source SDK Base 2013 Singleplayer/hl2/bin`
 > [!IMPORTANT]
-> A regular Hammer should work too, but stability is not guaranteed.
+> A regular Hammer should work too, but it will work a little worse.
 > 
 > The processing speed will be slower, the quality of the final geometry will be worse (vertex locations). This is because the brush geometry data format in the VMF file is slightly different.
 
