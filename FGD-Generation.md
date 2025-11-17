@@ -8,7 +8,7 @@ By turning on plugin `GodotVMF - FGD Generator` you'll be able to generate FGD f
 ## @appearance iconsprite("editor/info_target.vmt")
 ## Description of the entity
 class_name func_some_entity
-extends ValveIONode
+extends VMFEntityNode
 
 # SolidClass means it's a brush entity
 # PointClass means it's a point entity
