@@ -25,8 +25,8 @@ You can convert all materials you need into VMT and VTF via the following contex
   $emissionoperator 0 // 0 - add, 1 - multiply
   $texturefilter LINEAR_WITH_MIPMAPS // or NEAREST, LINEAR, NEAREST_WITH_MIPMAPS, NEAREST_WITH_MIPMAPS_ANISOTROPIC, LINEAR_WITH_MIPMAPS_ANISOTROPIC
 
-  $shader "res://path_to_shader" // By specifying this VMT becomes a ShaderMaterial instead of StandardMaterial3D
-  $nextpass "res://path_to_next_pass_shader" // Adds VMTShaderBasedMaterial into the `next_pass` property
+  $shader "path_to_shader" // This path already includes res:// and by specifying this VMT becomes a ShaderMaterial instead of StandardMaterial3D
+  $nextpass "path_to_next_pass_shader" // This path already includes res:// adds VMTShaderBasedMaterial into the `next_pass` property
 }
 ```
 
