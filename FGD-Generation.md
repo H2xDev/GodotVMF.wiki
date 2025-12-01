@@ -63,7 +63,7 @@ enum ChoicesExample {
 
 # Will be presented in the FGD as choices with the values above
 ## @exposed
-var property_5: ChoicesExample;
+var property_5: ChoicesExample = ChoicesExample.VALUE_1;
 ```
 
 Also you can change the property name in the FGD file by adding a value to `@exposed`:
@@ -125,12 +125,12 @@ Once you defined everything you need in your entity the FGD file named as the pr
 	property_4(choices) : "Property 4" : 0 = [
             0 : "No"
             1 : "Yes"
-        ]
-        property_5(choices) : "Property 5" : 0 = [
-            0 : "Value 1"
-            1 : "Value 2"
-            2 : "Value 3"
-        ]
+	]
+	property_5(choices) : "Property 5" : 0 = [
+	    0 : "Value 1"
+	    1 : "Value 2"
+	    2 : "Value 3"
+	]
 
 	output OnBreak(void) : ""
 	output OnStartTouch(void) : ""
