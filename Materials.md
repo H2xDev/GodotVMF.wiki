@@ -5,8 +5,13 @@ This plugin adds almost full VMT/VTF file support with some extensions. VMT file
 > [!NOTE]
 > If you create a Godot Material (`*.tres`) that has the same name and path as some `*.vmt` file then the importer will use **the Godot's one instead.**
 
-You can convert all materials you need into VMT and VTF via the following context menu:
-<p align="center"><img width="393" height="111" alt="image" src="https://github.com/user-attachments/assets/3705a0a8-5596-4fd4-bd8f-a345b0d40fe9" /></p>
+## VMT/VTF Creation
+|Option|Demo|
+|-|-|  
+|Convert TRES material into VMT and VTF:|![convert-to-vmt](https://github.com/user-attachments/assets/e3c6a02e-3b7c-4b48-9b31-7cf3b918c2e4)|
+|Create a VMT and VTF file from some source image:| ![creating-vmt](https://github.com/user-attachments/assets/2fef12bc-9680-42e5-a599-aef72f54b5ea)|
+|Create a blend material from two VMT files:| ![creating-blend-material](https://github.com/user-attachments/assets/9d7f23d1-2f7a-4ebf-bf3c-a62649276ce8)|
+
 
 ## Additional properties for VMT for use in Godot
 ```VDF
