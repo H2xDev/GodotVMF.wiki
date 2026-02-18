@@ -25,9 +25,9 @@ class_name SomeEntity extends Node3D
 
 var entity: Dictionary = {};
 
-static func setup(entity_structure: Dictionary, instance: SomeEntity):
-	instance.entity = entity_structure; # This is required
-	instance.transform = ValveIONode.get_entity_transform(entity_structure);
+static func setup(entity: VMFEntity, instance: SomeEntity):
+	instance.entity = entity.data; # This is required
+	instance.transform = ValveIONode.get_entity_transform(entity);
 	instance.basis *= Basis(Vector3.UP, -PI / 2);
 
 ```
