@@ -6,17 +6,11 @@ There are two options:
 * manual installation from Github (you can get experimental versions of the plugin).
 
 ### AssetLib way:
-1. Open your Godot project, go to AssetLib tab, click on the GodotVMF and click download:
+1. Open your Godot project, go to AssetLib tab, click on the GodotVMF and click download and then install it:
 
-![изображение](https://github.com/user-attachments/assets/17338d8a-e24e-4597-b37a-c3eff2293935)
+![изображение](https://github.com/user-attachments/assets/17338d8a-e24e-4597-b37a-c3eff2293935) 
 
-2. When the download is complete, you will see a window like this. Click install.
-
-<img width="627" alt="изображение" src="https://github.com/user-attachments/assets/e005cd5c-fd8d-445e-9ccf-a21311863c0c" />
-
-3. After installation you will see a window about successful installation. 
-
-But that's not all! Now we need to go Project Settings and enable plugins.
+2. Go to the Project Settings and enable plugins.
 
 Go to the Project -> Project Settings tab.
 
@@ -31,8 +25,7 @@ In the window that opens, go to the Plugins tab and enable the checkboxes you ne
 
 <img width="549" alt="изображение" src="https://github.com/user-attachments/assets/fcd06700-9226-43e7-8194-b7a1ab80f862" />
 
-4. Great, we've installed the plugin itself!
-At this point, you can already use it with the default settings, but it is recommended to read the rest of the article about configuring Hammer and plugin.
+3. Done! At this point, you can already use it with the default settings, but it is recommended to read the rest of the article about configuring Hammer and plugin.
 
 
 ### Manual-Github way:
