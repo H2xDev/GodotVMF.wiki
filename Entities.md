@@ -18,7 +18,7 @@ All entities should be in `@tool` mode, extended from [`VMFEntityNode`](#vmfenti
 
 Repo with some implemented entities: https://github.com/H2xDev/GodotVMF-Entities
 
-In case you don't want to extend your entity from `ValveIONode`, just define static function called `setup`. In this case it's not necessary to make the script in `@tool` mode. Also you won't be able to use flags and other features from `ValveIONode`.
+In case you don't want to extend your entity from `VMFEntityNode`, just define static function called `setup`. In this case it's not necessary to make the script in `@tool` mode. Also you won't be able to use flags and other features from `VMFEntityNode`.
 
 ```gdscript
 class_name SomeEntity extends Node3D
@@ -27,7 +27,7 @@ var entity: Dictionary = {};
 
 static func setup(entity: VMFEntity, instance: SomeEntity):
 	instance.entity = entity.data; # This is required
-	instance.transform = ValveIONode.get_entity_transform(entity);
+	instance.transform = VMFEntityNode.get_entity_transform(entity);
 	instance.basis *= Basis(Vector3.UP, -PI / 2);
 
 ```
@@ -109,162 +109,218 @@ In case you don't want to place some entities inside the entities folder you can
 ```
 
 ## VMFEntityNode
-The Base of all entities. Contains I/O logic and some useful methods for entities.  
+The Base of all entities. Contains I/O logic and some useful methods for entities.
 
-All entities extends from this node will always have these inputs so you don't need to define it.
-- Toggle - toggles `enabled` field of the entity
-- Enable - enable the entity
-- Disable - disables and blocks outputs for the entity
-- Kill - removes the node from tree
+### Standard Inputs
+All entities extending from this node will always have these inputs so you don't need to define them.
 
-Reference:
-* [_entity_ready](#_entity_ready)
-* [_entity_setup](#_entity_setup)
-* [has_flag](#has_flag)
-* [trigger_output](#trigger_output)
-* [get_mesh](#get_mesh)
-* [get_entity_shape](#get_entity_shape)
-* [get_entity_convex_shape](#get_entity_convex_shape)
-* [get_entity_trimesh_shape](#get_entity_trimesh_shape)
-* [get_entity_basis](#get_entity_basis)
-* [get_movement_vector](#get_movement_vector)
-* [convert_vector](#convert_vector)
-* [convert_direction](#convert_direction)
-* [define_alias (static)](#define_alias)
-* [get_target](#get_target)
-* [get_all_targets](#get_all_targets)
-* [get_entity_transform (static)](#get_entity_transform)
-* [get_entity_basis (static)](#get_entity_basis)
-* [get_separated_collisions](#get_separated_collisions)
-* [define_alias (static)](#define_alias)
+| Input | Description |
+| :--- | :--- |
+| **Toggle** | Toggles `enabled` field of the entity |
+| **Enable** | Enables the entity |
+| **Disable** | Disables and blocks outputs for the entity |
+| **Kill** | Removes the node from the tree |
 
-<a id=_entity_ready></a>
-### _entity_ready()
-Means that all outputs and reparents are ready to use. Use this method instead of `_ready`.
+### API Reference
 
-<a id=_entity_setup></a>
-### _entity_setup(e: VMFEntity)
-This method called by VMFNode during import entities and needs to make some setup for entities,
-such as assigning brushes, generation collisions and so on.  
+#### `_entity_ready`
+| Signature | Description |
+| :--- | :--- |
+| `_entity_ready()` | Called when all outputs and reparents are ready. Use this method instead of `_ready`. |
 
-#### Example
+**Example:**
 ```gdscript
-func _entity_setup(e: VMFEntity):
-	# Getting a mesh from the solid data of the entity and assigning
-	var mesh = get_mesh();
-	$MeshInstance3D.set_mesh(mesh);
-
-	# Generating a collision shape for the mesh
-	$MeshInstance3D/StaticBody3D/CollisionShape3D.shape = mesh.create_convex_shape();
-
-```
-<a id=has_flag></a>
-### has_flag(flag: int) -> bool
-Checks the `spawnflags` field of the entity.
-
-#### Example
-```gdscript
-const FLAG_STARTS_LOCKED = 2048;
-var isLocked = false;
-
 func _entity_ready():
-	isLocked = has_flag(FLAG_STARTS_LOCKED);
+    # Initialize your entity logic here
+    if has_flag(1):
+        queue_free()
 ```
-<a id=trigger_output></a>
-### trigger_output(outputName: string):
-Triggers outputs that defined in the entity.
 
-#### Example
-```gdscript
-interact.connect(func():
-	if isLocked:
-		trigger_output("OnUseLocked");
-	else:
-		trigger_output("OnPressed"));
-```
-<a id=get_mesh></a>
-### get_mesh(cleanup = true, lods = true) -> ArrayMesh
-Returns entity's solids as ArrayMesh. `cleanup` means that the mesh will be cleaned from unnecessary faces. `lods` means that the mesh will have generated LODs.
+#### `_entity_setup`
+| Signature | Description |
+| :--- | :--- |
+| `_entity_setup(e: VMFEntity)` | Called during import to setup entities (assigning brushes, generating collisions). |
 
-#### Example
+**Example:**
 ```gdscript
 func _entity_setup(e: VMFEntity):
-	$mesh_instance.mesh = get_mesh(); # Will return ready-to-use mesh with removed ignored faces and generated LODs
+    var mesh = get_mesh()
+    $MeshInstance3D.mesh = mesh
+    $CollisionShape3D.shape = mesh.create_convex_shape()
 ```
 
-<a id=get_entity_shape></a>
-### get_entity_shape() -> Shape:
-Returns optimized collision shape for the entity's solids (trimesh or convex. Depends of brushes count inside of entity). 
-Uses CSGMesh for shape generation
+#### `has_flag`
+| Signature | Description |
+| :--- | :--- |
+| `has_flag(flag: int) -> bool` | Checks the `spawnflags` field of the entity. |
 
-#### Example
+**Example:**
 ```gdscript
-## $body is a StaticBody3D
-func _entity_setup(e: VMFEntity):
-	$body/mesh.mesh = get_mesh();
-	$body/collision_shape.shape = get_entity_shape();
-```
-
-<a id=get_entity_convex_shape></a>
-### get_entity_convex_shape() -> Shape
-Returns a convex shape for the entity's brushes
-
-<a id=get_entity_trimesh_shape></a>
-### get_entity_trimesh_shape() -> Shape
-Returns optimized trimesh shape for the entity's brushes
-
-<a id=get_entity_basis></a>
-### get_entity_basis(entity: Dictionary) -> Basis [static]
-Returns rotation state for specified entity.
-
-<a id=get_movement_vector></a>
-### get_movement_vector(vec: Vector3) -> Vector3 [static]
-Returns directional vector from specified vector. If an entity has movement direction property (i.e. func_door, func_button) use this function to convert the direction.
-
-#### Example
-```gdscript
-## func_door.gd
-var movement_direction: Vector3:
-	get: return get_movement_vector(entity.get("movedir", Vector3.LEFT));
-```
-
-<a id=convert_vector></a>
-### convert_vector(v: Vector3) -> Vector3 [static]
-Converts Vector3 of position from Z-up to Y-up.
-
-<a id=convert_direction></a>
-### convert_direction(v: Vector3) -> Vector3 [static]
-Converts Vector3 of rotation from Z-up to Y-up.
-
-<a id=define_alias></a>
-### define_alias(name: string, value: ValveIONode) [static]
-Defines global alias to node for using in I/O. 
-#### Example
-```gdscript
-# player.gd
-
+const FLAG_LOCKED = 2048
 func _entity_ready():
-	ValveIONode.define_alias('!player', self);
+    isLocked = has_flag(FLAG_LOCKED)
 ```
-<a id=get_target></a>
-### get_target(targetName: string) -> ValveIONode
-Returns first node by target name assigned in entity.
 
-<a id=get_all_targets></a>
-### get_all_targets(targetName: string) -> ValveIONode[]
-Returns all nodes by target name assigned in entities.
+#### `trigger_output`
+| Signature | Description |
+| :--- | :--- |
+| `trigger_output(outputName: String \| Signal)` | Triggers outputs defined in the entity. |
 
-<a id=get_separated_collisions></a>
-### get_separated_collisions() -> Array[CollisionShape3D]
-Returns a list of collisions for each brush.
+**Example:**
+```gdscript
+if isLocked:
+    trigger_output("OnUseLocked")
+else:
+    trigger_output("OnPressed")
+```
 
-<a id=get_entity_transform></a>
-### get_entity_transform(entity_structure: Dictionary) -> Transform3D [static]
-Returns Transform3D of entity
+#### `get_mesh`
+| Signature | Description |
+| :--- | :--- |
+| `get_mesh(cleanup=true, lods=true) -> ArrayMesh` | Returns entity's solids as `ArrayMesh`.<br>`cleanup`: remove unnecessary faces.<br>`lods`: generate LODs. |
 
-<a id=get_entity_basis></a>
-### get_entity_basis(entity_structure: Dictionary) -> Basis [static]
-Returns Basis of entity
+**Example:**
+```gdscript
+$mesh.mesh = get_mesh()
+```
+
+#### `get_entity_shape`
+| Signature | Description |
+| :--- | :--- |
+| `get_entity_shape() -> Shape` | Returns optimized collision shape (`trimesh` or `convex`). Uses `CSGMesh`. |
+
+**Example:**
+```gdscript
+$col.shape = get_entity_shape()
+```
+
+#### `get_entity_convex_shape`
+| Signature | Description |
+| :--- | :--- |
+| `get_entity_convex_shape() -> Shape` | Returns a convex shape for the entity's brushes. |
+
+**Example:**
+```gdscript
+$CollisionShape3D.shape = get_entity_convex_shape()
+```
+
+#### `get_entity_trimesh_shape`
+| Signature | Description |
+| :--- | :--- |
+| `get_entity_trimesh_shape() -> Shape` | Returns optimized trimesh shape for the entity's brushes. |
+
+**Example:**
+```gdscript
+$CollisionShape3D.shape = get_entity_trimesh_shape()
+```
+
+#### `get_entity_basis`
+| Signature | Description |
+| :--- | :--- |
+| `static get_entity_basis(entity: Dictionary) -> Basis` | Returns rotation state for specified entity. |
+
+**Example:**
+```gdscript
+var rotation_basis = VMFEntityNode.get_entity_basis(entity_data)
+```
+
+#### `get_movement_vector`
+| Signature | Description |
+| :--- | :--- |
+| `static get_movement_vector(vec: Vector3) -> Vector3` | Returns directional vector from property. Useful for entities like `func_door` or `func_button`. |
+
+**Example:**
+```gdscript
+var dir: Vector3:
+    get: return get_movement_vector(entity.get("movedir", Vector3.LEFT))
+```
+
+#### `convert_vector`
+| Signature | Description |
+| :--- | :--- |
+| `static convert_vector(v: Vector3) -> Vector3` | Converts `Vector3` position from Z-up to Y-up. |
+
+**Example:**
+```gdscript
+var godot_pos = VMFEntityNode.convert_vector(source_pos)
+```
+
+#### `convert_direction`
+| Signature | Description |
+| :--- | :--- |
+| `static convert_direction(v: Vector3) -> Vector3` | Converts `Vector3` rotation from Z-up to Y-up. |
+
+**Example:**
+```gdscript
+var godot_rot = VMFEntityNode.convert_direction(source_rot)
+```
+
+#### `define_alias`
+| Signature | Description |
+| :--- | :--- |
+| `static define_alias(name: String, value: VMFEntityNode)` | Defines global alias to node for using in I/O. |
+
+**Example:**
+```gdscript
+func _entity_ready():
+    VMFEntityNode.define_alias('!player', self)
+```
+
+#### `remove_alias`
+| Signature | Description |
+| :--- | :--- |
+| `static remove_alias(name: String)` | Removes global alias. |
+
+**Example:**
+```gdscript
+func _exit_tree():
+    VMFEntityNode.remove_alias('!player')
+```
+
+#### `get_target`
+| Signature | Description |
+| :--- | :--- |
+| `get_target(targetName: String) -> VMFEntityNode` | Returns first node by target name assigned in entity. |
+
+**Example:**
+```gdscript
+var target_node = get_target(entity.target)
+if target_node:
+    target_node.trigger_input("Use")
+```
+
+#### `get_all_targets`
+| Signature | Description |
+| :--- | :--- |
+| `get_all_targets(targetName: String) -> Array[VMFEntityNode]` | Returns all nodes by target name assigned in entities. |
+
+**Example:**
+```gdscript
+var targets = get_all_targets(entity.target)
+for t in targets:
+    t.trigger_input("Use")
+```
+
+#### `get_separated_collisions`
+| Signature | Description |
+| :--- | :--- |
+| `get_separated_collisions() -> Array[CollisionShape3D]` | Returns a list of collisions for each brush. |
+
+**Example:**
+```gdscript
+for col in get_separated_collisions():
+    $StaticBody3D.add_child(col)
+```
+
+#### `get_entity_transform`
+| Signature | Description |
+| :--- | :--- |
+| `static get_entity_transform(entity: Dictionary) -> Transform3D` | Returns `Transform3D` of entity. |
+
+**Example:**
+```gdscript
+transform = VMFEntityNode.get_entity_transform(entity_data)
+```
 
 ## Prop entities
 To make prop entities creation a bit easier you can just inherit your entity from `prop_studio` instead `VMFEntityNode`.
