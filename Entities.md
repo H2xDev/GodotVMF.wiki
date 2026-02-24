@@ -1,5 +1,5 @@
 You'll need to create your own entities for your game. If you want to use entities from Half-Life 2 then you should implement entities logic on your own.
-All entities should be in `@tool` mode, extended from [`ValveIONode`](#valveionode) and placed in the folder that you assigned in the config (`entities_folder`).
+All entities should be in `@tool` mode, extended from [`VMFEntityNode`](#vmfentitynode) and placed in the folder that you assigned in the config (`entities_folder`).
 
 1. Create script of an entity.
 2. Create a 3d scene with the same name and assign the script.
