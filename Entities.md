@@ -123,6 +123,25 @@ All entities extending from this node will always have these inputs so you don't
 
 ### API Reference
 
+- [`_entity_ready`](#_entity_ready)
+- [`_entity_setup`](#_entity_setup)
+- [`has_flag`](#has_flag)
+- [`trigger_output`](#trigger_output)
+- [`get_mesh`](#get_mesh)
+- [`get_entity_shape`](#get_entity_shape)
+- [`get_entity_convex_shape`](#get_entity_convex_shape)
+- [`get_entity_trimesh_shape`](#get_entity_trimesh_shape)
+- [`get_entity_basis`](#get_entity_basis)
+- [`get_movement_vector`](#get_movement_vector)
+- [`convert_vector`](#convert_vector)
+- [`convert_direction`](#convert_direction)
+- [`define_alias`](#define_alias)
+- [`remove_alias`](#remove_alias)
+- [`get_target`](#get_target)
+- [`get_all_targets`](#get_all_targets)
+- [`get_separated_collisions`](#get_separated_collisions)
+- [`get_entity_transform`](#get_entity_transform)
+
 #### `_entity_ready`
 | Signature | Description |
 | :--- | :--- |
