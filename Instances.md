@@ -1,5 +1,5 @@
-The importer supports instances. If you have some geometry that you use repeatedly - select this geometry, Right Mouse Click -> Create Instance from Selection. All instances will be imported into `instances_folder`.
+The importer supports instances. If you have geometry that you use repeatedly, select it, right-click, and choose "Create Instance from Selection". All instances will be imported into `instances_folder`.
 
 > [!IMPORTANT]
-> Keep in mind that in case you changed some instance, you need to open the instance's scene and reimport it in Godot by click "Import" in the inspector.  
-> Or just remove the instances folder completely. In this case the importer will import required instances again.
+> Keep in mind that if you change an instance, you need to open the instance's scene and reimport it in Godot by clicking "Import" in the inspector.
+> Alternatively, remove the instances folder completely. The importer will then reimport the required instances.

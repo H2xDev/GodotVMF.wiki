@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-Welcome to the documentation of GodotVMF. The docs for version 1.7 <a target="_blank" href="https://github.com/H2xDev/GodotVMF/tree/v1.7/wiki">here</a>
+Welcome to the documentation of GodotVMF. The docs for version 1.7 are available <a target="_blank" href="https://github.com/H2xDev/GodotVMF/tree/v1.7/wiki">here</a>
 </p>
 <p align="center">
 <a href="https://discord.gg/wtSK94fPxd" target="_blank">

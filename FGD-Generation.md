@@ -1,4 +1,4 @@
-By turning on plugin `GodotVMF - FGD Generator` you'll be able to generate FGD files based on your implemented entities. To get the implemented appeared in the FGD you need to define `@entity` marker with entity type in the script. You can specify how your entity will look in Hammer via `## @appearance <appearance_value>`, there might be more than one `@appearance`
+By enabling the `GodotVMF - FGD Generator` plugin, you'll be able to generate FGD files based on your implemented entities. To make the entities appear in the FGD, you need to define the `@entity` marker with the entity type in the script. You can specify how your entity will look in Hammer via `## @appearance <appearance_value>`; there can be more than one `@appearance`.
 
 ```gdscript
 @tool
@@ -14,14 +14,14 @@ extends VMFEntityNode
 # PointClass means it's a point entity
 ```
 
-All entity classes you can find [here](https://developer.valvesoftware.com/wiki/FGD#Class_Types_and_Properties). Options for appearance can be found below.
+You can find all entity classes [here](https://developer.valvesoftware.com/wiki/FGD#Class_Types_and_Properties). Appearance options can be found below.
 
 > [!IMPORTANT]
-> Don't leave an empty line between class/property/method definition and the markers itself otherwise they won't shown in the FGD file
+> Don't leave an empty line between the class/property/method definition and the markers themselves; otherwise, they won't be shown in the FGD file.
 
 ## Flags
 
-All constants started with prefix `FLAG_` will be identified as flags. 
+All constants starting with the prefix `FLAG_` will be identified as flags.
 
 ```gdscript
 # func_some_entity.gd
@@ -32,7 +32,7 @@ const FLAG_ANOTHER_ONE = 4
 ```
 
 ## Properties
-Properties that have `## @exposed` will be exposed into the FGD file with specified types.
+Properties marked with `## @exposed` will be exposed in the FGD file with the specified types.
 ```gdscript
 # func_some_entity.gd
 
@@ -66,13 +66,13 @@ enum ChoicesExample {
 var property_5: ChoicesExample = ChoicesExample.VALUE_1;
 ```
 
-Also you can change the property name in the FGD file by adding a value to `@exposed`:
+Also, you can change the property name in the FGD file by adding a value to `@exposed`:
 ```gdscript
 ## @exposed Custom Name
 var property_5: float = 1.0;
 ```
 
-You can specify specific type for the exposed property via `@type`. In this example the property `model_path` will be presented as field for model:
+You can specify a specific type for the exposed property via `@type`. In this example, the property `model_path` will be presented as a field for a model:
 ```gdscript
 ## @type studio
 var model_path: String:
@@ -94,7 +94,7 @@ signal OnStartTouch()
 ```
 
 ## Inputs
-Methods named in PascalCase or has `## @exposed` will be identified as **inputs**
+Methods named in PascalCase or marked with `## @exposed` will be identified as **inputs**.
 ```gdscript
 # func_some_entity.gd
 
@@ -109,7 +109,7 @@ func remove_entity(target_destination): pass; # Will be represented as RemoveEnt
 ```
 
 ## Conclusion
-Once you defined everything you need in your entity the FGD file named as the project name will be automatically created in the root of the project:
+Once you have defined everything you need in your entity, the FGD file (named after the project name) will be automatically created in the project root:
 
 ```vdf
 @SolidClass base(Targetname, Origin, Angles) iconsprite("editor/info_target.vmt") = func_some_entity: "Description of the entity" [

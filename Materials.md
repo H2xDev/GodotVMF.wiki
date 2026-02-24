@@ -1,9 +1,9 @@
-This plugin adds almost full VMT/VTF file support with some extensions. VMT files will be imported as regular StandardMaterial3D except some cases.  
+This plugin adds almost full VMT/VTF file support with some extensions. VMT files will be imported as regular StandardMaterial3D, except in some cases.
 
 [Quick Video Tutorial](https://www.youtube.com/watch?v=6anSX-sWgW0)
 
 > [!NOTE]
-> If you create a Godot Material (`*.tres`) that has the same name and path as some `*.vmt` file then the importer will use **the Godot's one instead.**
+> If you create a Godot Material (`*.tres`) with the same name and path as a `*.vmt` file, the importer will use **Godot's version instead.**
 
 ## VMT/VTF Creation
 |Option|Demo|
@@ -31,12 +31,12 @@ This plugin adds almost full VMT/VTF file support with some extensions. VMT file
   $texturefilter LINEAR_WITH_MIPMAPS // or NEAREST, LINEAR, NEAREST_WITH_MIPMAPS, NEAREST_WITH_MIPMAPS_ANISOTROPIC, LINEAR_WITH_MIPMAPS_ANISOTROPIC
 
   $shader "path_to_shader" // This path already includes res:// and by specifying this VMT becomes a ShaderMaterial instead of StandardMaterial3D (example: '"$shader" "shaders/gds/spatial_generic.gdshader"')
-  $nextpass "path_to_next_pass_shader" // This path already includes res:// adds VMTShaderBasedMaterial into the `next_pass` property
+  $nextpass "path_to_next_pass_shader" // This path already includes res:// adds VMTShaderBasedMaterial to the `next_pass` property
 }
 ```
 
-## Want to add support a new field for the material?
-Create a singleton class named `VMTExtend` in `@tool` mode and define a function with a name of the property you need to have or override.
+## Want to add support for a new material field?
+Create a singleton class named `VMTExtend` in `@tool` mode and define a function with the name of the property you want to support or override.
 
 ```gdscript
 @tool
@@ -51,7 +51,7 @@ func emissionenergy(material: Material, value: Variant):
 ```
 
 ## Shader materials
-For ShaderMaterials (VMTs with `$shader`) all fields from VMT will be moved directly into uniforms:
+For ShaderMaterials (VMTs with `$shader`), all fields from the VMT will be moved directly into uniforms:
 
 ```glsl
 shader_type spatial;

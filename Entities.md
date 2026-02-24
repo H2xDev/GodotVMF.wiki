@@ -1,24 +1,24 @@
-You'll need to create your own entities for your game. If you want to use entities from Half-Life 2 then you should implement entities logic on your own.
-All entities should be in `@tool` mode, extended from [`VMFEntityNode`](#vmfentitynode) and placed in the folder that you assigned in the config (`entities_folder`).
+You'll need to create your own entities for your game. If you want to use entities from Half-Life 2, you should implement the entity logic on your own.
+All entities should be in `@tool` mode, extend from [`VMFEntityNode`](#vmfentitynode), and be placed in the folder assigned in the config (`entities_folder`).
 
-1. Create script of an entity.
-2. Create a 3d scene with the same name and assign the script.
-3. Try to import your map with entity.
+1. Create a script for an entity.
+2. Create a 3D scene with the same name and assign the script.
+3. Try to import your map with the entity.
 
 > [!NOTE]
-> Inputs of entities are just methods with a single parameter that passed from outputs.  
-> The input method **MUST** have one parameter. In case you don't need a parameter just write `_void = null`  
+> Inputs of entities are just methods with a single parameter that is passed from outputs.
+> The input method **MUST** have one parameter. If you don't need a parameter, just write `_void = null`.
 > ```gdscript
 > func SomeInput(_void = null): 
 >	# Do something
 > ```
 
 > [!IMPORTANT]
-> Outputs should be called by method `trigger_output` (from signal for example)
+> Outputs should be called by the `trigger_output` method (e.g., from a signal).
 
 Repo with some implemented entities: https://github.com/H2xDev/GodotVMF-Entities
 
-In case you don't want to extend your entity from `VMFEntityNode`, just define static function called `setup`. In this case it's not necessary to make the script in `@tool` mode. Also you won't be able to use flags and other features from `VMFEntityNode`.
+In case you don't want to extend your entity from `VMFEntityNode`, just define a static function called `setup`. In this case, it's not necessary to make the script in `@tool` mode. Also, you won't be able to use flags and other features from `VMFEntityNode`.
 
 ```gdscript
 class_name SomeEntity extends Node3D
@@ -52,11 +52,11 @@ var is_used = false;
 var sound = null;
 var locked_sound = null;
 
-## Use this instead _ready
+## Use this instead of _ready
 func _entity_ready():
 	is_locked = has_flag(FLAG_STARTS_LOCKED);
 
-	# Once we trigger this signal we triggering the entity's outputs.
+	# Once we trigger this signal, we trigger the entity's outputs.
 	interact.connect(_on_interact);
 
 	if "sound" in entity:
@@ -96,7 +96,7 @@ func Unlock(_param = null):
 ```
 
 ## Entity aliases
-In case you don't want to place some entities inside the entities folder you can use aliases:
+In case you don't want to place some entities inside the entities folder, you can use aliases:
 ```jsonc
 // vmf.config.json
 {
@@ -109,10 +109,10 @@ In case you don't want to place some entities inside the entities folder you can
 ```
 
 ## VMFEntityNode
-The Base of all entities. Contains I/O logic and some useful methods for entities.
+The base of all entities. Contains I/O logic and some useful methods for entities.
 
 ### Standard Inputs
-All entities extending from this node will always have these inputs so you don't need to define them.
+All entities extending from this node will always have these inputs, so you don't need to define them.
 
 | Input | Description |
 | :--- | :--- |
