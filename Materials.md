@@ -87,11 +87,12 @@ LightmappedGeneric {
   $detailpropshadows2 1
 }
 ```
-
-`$detailprop [string]` - A path to the Mesh resource  
-`$detailpropdensity [float]` - Instancing density. The higher value the more instances there will be per one triangle (can be more than 1)  
-`$detailpropscale "[float] [float]"` - Scale range. For each instance the scale value will be a random value within the specified range  
-`$detailpropshadows [1 | 0]` - Cast shadows.
+|Property|Type|Description|
+|-|-|-|
+| $detailprop | string | A path to the Mesh resource |
+| $detailpropdensity | float | Instancing density. The higher value the more instances there will be per one triangle (can be more than 1) |
+| $detailpropscale | Vector2 | Scale range. For each instance the scale value will be a random value within the specified range |
+| $detailpropshadows | Boolean | Cast shadows |
 
 ### For TRES materials
 In case you've configured TRES/RES material and want to use detail props option - just add `details` into the Metadata section of the material  
