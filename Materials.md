@@ -6,6 +6,10 @@ This plugin adds almost full VMT/VTF file support with some extensions. VMT file
 > If you create a Godot Material (`*.tres`) with the same name and path as a `*.vmt` file, the importer will use **Godot's version instead.**
 
 ## VMT/VTF Creation
+> [!IMPORTANT]
+> The operations below should be done only inside the specified target folder in the project settings  
+> Project Settings -> Godot VMF -> Materials -> Target Folder
+
 |Option|Demo|
 |-|-|  
 |Convert TRES material into VMT and VTF:|![convert-to-vmt](https://github.com/user-attachments/assets/e3c6a02e-3b7c-4b48-9b31-7cf3b918c2e4)|
