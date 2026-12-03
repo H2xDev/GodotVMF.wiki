@@ -1,4 +1,4 @@
-By enabling the `GodotVMF - FGD Generator` plugin, you'll be able to generate FGD files based on your implemented entities. To make the entities appear in the FGD, you need to define the `@entity` marker with the entity type in the script. You can specify how your entity will look in Hammer via `## @appearance <appearance_value>`; there can be more than one `@appearance`.
+By enabling the `GodotVMF - FGD Generator` plugin, you'll be able to generate FGD files based on your implemented entities. To make the entities appear in the FGD, you need to define the `@entity` annotation with the entity type in the script. You can specify how your entity will look in Hammer via `## @appearance <appearance_value>` (there can be more than one);
 
 ```gdscript
 @tool
@@ -32,11 +32,11 @@ const FLAG_ANOTHER_ONE = 4
 ```
 
 ## Properties
-Properties marked with `## @exposed` will be exposed in the FGD file with the specified types.
+Properties with `## @exposed` annotation will be exposed in the FGD file with the specified types.
 ```gdscript
 # func_some_entity.gd
 
-# Will be presented in the FGD as "integer". Description should begin after `@exposed` mark
+# Will be presented in the FGD as "integer". Description should begin after `@exposed` annotation
 ## @exposed
 ## Description (comments started with ##) of the property will be moved into the FGD as well.
 var property_1: int = 10;
@@ -85,16 +85,13 @@ More about FGD types [here](https://developer.valvesoftware.com/wiki/FGD#Entity_
 Signals will be presented as outputs
 ```gdscript
 # func_some_entity.gd
-@warning_ignore_start("unused_signal")
 
 signal OnBreak()
 signal OnStartTouch()
-
-@warning_ignore_restore("unused_signal")
 ```
 
 ## Inputs
-Methods named in PascalCase or marked with `## @exposed` will be identified as **inputs**.
+Methods named in PascalCase or `## @exposed` annotation will be identified as **inputs**.
 ```gdscript
 # func_some_entity.gd
 
@@ -103,7 +100,7 @@ func Enable(_param): pass;
 func Disable(_param): pass;
 func Toggle(_param): pass;
 
-# If target_destination defined then in the value field in hammer will be an entity selector
+# If target_destination defined then the value field in hammer will be an entity selector
 ## @exposed
 func remove_entity(target_destination): pass; # Will be represented as RemoveEntity(target_destination)
 ```
